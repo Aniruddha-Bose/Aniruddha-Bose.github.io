@@ -3,48 +3,61 @@
    ========================================================= */
 
 /* Theme Colors — dark is the default; [data-theme="light"] swaps the palette.
-   The *-rgb tokens are bare "r, g, b" triples for use inside rgba(). */
+   Neutral greys with a single blue accent, in the style of Google's own
+   light and dark themes. The *-rgb tokens are bare "r, g, b" triples for rgba(). */
 :root {
-  --primary-color: #6366f1;
-  --secondary-color: #8b5cf6;
-  --accent-color: #06b6d4;
-  --background-dark: #0f172a;
-  --background-mid: #1a1a2e;
-  --background-light: #1e293b;
-  --background-raised: #334155;
-  --text-primary: #ffffff;
-  --text-secondary: #e2e8f0;
-  --text-body: #cbd5e1;
-  --text-muted: #94a3b8;
-  --text-faint: #64748b;
-  --text-dim: #475569;
+  --primary-color: #8ab4f8;
+  --primary-hover: #aecbfa;
+  --secondary-color: #aecbfa;
+  --accent-color: #8ab4f8;
+  --primary-rgb: 138, 180, 248;
+  --accent-rgb: 138, 180, 248;
+  --on-primary: #202124;
+  --background-dark: #202124;
+  --background-mid: #202124;
+  --background-light: #292a2d;
+  --background-raised: #3c4043;
+  --text-primary: #f1f3f4;
+  --text-secondary: #e8eaed;
+  --text-body: #bdc1c6;
+  --text-muted: #9aa0a6;
+  --text-faint: #80868b;
+  --text-dim: #5f6368;
   --tint-rgb: 255, 255, 255;
-  --surface-rgb: 30, 41, 59;
-  --surface-deep-rgb: 15, 23, 42;
+  --surface-rgb: 48, 49, 52;
+  --surface-deep-rgb: 32, 33, 36;
   --shadow-rgb: 0, 0, 0;
-  --card-bg: #172033;
-  --primary-hover: #4f46e5;
+  --card-bg: #2b2c2f;
+  /* Tactile buttons: outline + hard offset shadow colour, and the motion curve. */
+  --btn-ink: #9aa0a6;
+  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
   color-scheme: dark;
 }
 
 [data-theme='light'] {
-  --accent-color: #0891b2;
-  --background-dark: #f8fafc;
-  --background-mid: #eef2ff;
-  --background-light: #ffffff;
-  --background-raised: #e2e8f0;
-  --text-primary: #0f172a;
-  --text-secondary: #1e293b;
-  --text-body: #334155;
-  --text-muted: #475569;
-  --text-faint: #64748b;
-  --text-dim: #94a3b8;
-  --tint-rgb: 15, 23, 42;
+  --primary-color: #1a73e8;
+  --primary-hover: #1967d2;
+  --secondary-color: #1967d2;
+  --accent-color: #1a73e8;
+  --primary-rgb: 26, 115, 232;
+  --accent-rgb: 26, 115, 232;
+  --on-primary: #ffffff;
+  --background-dark: #ffffff;
+  --background-mid: #ffffff;
+  --background-light: #f8f9fa;
+  --background-raised: #f1f3f4;
+  --text-primary: #202124;
+  --text-secondary: #3c4043;
+  --text-body: #3c4043;
+  --text-muted: #5f6368;
+  --text-faint: #70757a;
+  --text-dim: #9aa0a6;
+  --tint-rgb: 32, 33, 36;
   --surface-rgb: 255, 255, 255;
-  --surface-deep-rgb: 241, 245, 249;
-  --shadow-rgb: 100, 116, 139;
+  --surface-deep-rgb: 248, 249, 250;
+  --shadow-rgb: 60, 64, 67;
   --card-bg: #ffffff;
-  --primary-hover: #4f46e5;
+  --btn-ink: #202124;
   color-scheme: light;
 }
 
@@ -98,7 +111,7 @@ button {
 
 ::selection {
   background: var(--primary-color);
-  color: white;
+  color: var(--on-primary);
 }
 
 ::-webkit-scrollbar {
@@ -152,14 +165,13 @@ h1, h2, h3, h4, h5, h6 {
   right: 0;
   z-index: 1000;
   padding: 1rem 0;
-  transition: all 0.3s ease;
+  transition: all 0.15s var(--ease);
   background: transparent;
 }
 
 .navbar.scrolled {
-  background: rgba(var(--surface-deep-rgb), 0.95);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 4px 20px rgba(var(--shadow-rgb), 0.3);
+  background: var(--background-dark);
+  border-bottom: 1px solid rgba(var(--tint-rgb), 0.12);
   padding: 0.75rem 0;
 }
 
@@ -177,7 +189,7 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 1.5rem;
   font-weight: 700;
   color: var(--text-primary);
-  transition: transform 0.3s ease;
+  transition: transform 0.15s var(--ease);
 }
 
 /* Order: logo, links, theme toggle, then the (mobile-only) menu button. */
@@ -203,11 +215,11 @@ h1, h2, h3, h4, h5, h6 {
   border: 1px solid rgba(var(--tint-rgb), 0.1);
   color: var(--text-secondary);
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.15s var(--ease);
 }
 .theme-toggle:hover {
   color: var(--text-primary);
-  border-color: rgba(99, 102, 241, 0.4);
+  border-color: rgba(var(--primary-rgb), 0.4);
 }
 .theme-toggle svg {
   width: 18px;
@@ -233,7 +245,7 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 0.95rem;
   position: relative;
   padding: 0.5rem 0;
-  transition: color 0.3s ease;
+  transition: color 0.15s var(--ease);
 }
 
 .navbar .nav-links a::after {
@@ -244,7 +256,7 @@ h1, h2, h3, h4, h5, h6 {
   width: 0;
   height: 2px;
   background: var(--primary-color);
-  transition: width 0.3s ease;
+  transition: width 0.15s var(--ease);
 }
 
 .navbar .nav-links a:hover,
@@ -269,7 +281,7 @@ h1, h2, h3, h4, h5, h6 {
   height: 3px;
   background: var(--text-primary);
   border-radius: 3px;
-  transition: all 0.3s ease;
+  transition: all 0.15s var(--ease);
 }
 
 .navbar .menu-toggle.active .bar:nth-child(1) {
@@ -310,9 +322,8 @@ h1, h2, h3, h4, h5, h6 {
     box-shadow: 0 12px 32px rgba(var(--shadow-rgb), 0.25);
     opacity: 0;
     visibility: hidden;
-    transform: translateY(-8px);
     transform-origin: top right;
-    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+    transition: opacity 0.15s var(--ease), transform 0.15s var(--ease), visibility 0.2s;
   }
   .navbar .nav-links.open {
     opacity: 1;
@@ -333,7 +344,7 @@ h1, h2, h3, h4, h5, h6 {
   }
   .navbar .nav-links a.active {
     color: var(--primary-color);
-    background: rgba(99, 102, 241, 0.1);
+    background: rgba(var(--primary-rgb), 0.1);
   }
 }
 
@@ -401,18 +412,18 @@ h1, h2, h3, h4, h5, h6 {
   gap: 0.5rem;
   padding: 1rem 2rem;
   background: var(--primary-color);
-  color: #fff;
+  color: var(--on-primary);
   border-radius: 50px;
   font-weight: 600;
   font-size: 1rem;
-  transition: all 0.3s ease;
+  transition: all 0.15s var(--ease);
   box-shadow: 0 4px 12px rgba(var(--shadow-rgb), 0.15);
 }
 .hero .cta:hover {
   background: var(--primary-hover);
 }
 .hero .cta-arrow {
-  transition: transform 0.3s ease;
+  transition: transform 0.15s var(--ease);
 }
 .hero .cta:hover .cta-arrow {
   transform: translateX(5px);
@@ -504,11 +515,10 @@ h1, h2, h3, h4, h5, h6 {
   border: 1px solid rgba(var(--tint-rgb), 0.1);
   border-radius: 16px;
   overflow: hidden;
-  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.15s var(--ease), border-color 0.15s var(--ease), box-shadow 0.15s var(--ease);
 }
 .latest-card:hover {
-  transform: translateY(-2px);
-  border-color: rgba(99, 102, 241, 0.3);
+  border-color: rgba(var(--primary-rgb), 0.3);
   box-shadow: 0 8px 24px rgba(var(--shadow-rgb), 0.12);
 }
 .latest-media {
@@ -571,11 +581,11 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 0.85rem;
   white-space: nowrap;
   font-weight: 600;
-  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transition: background 0.15s var(--ease), border-color 0.15s var(--ease), color 0.15s var(--ease);
 }
 .latest-view {
   background: var(--primary-color);
-  color: #fff;
+  color: var(--on-primary);
 }
 .latest-view:hover {
   background: var(--primary-hover);
@@ -585,7 +595,7 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--text-secondary);
 }
 .latest-try {
-  border: 1px solid rgba(99, 102, 241, 0.45);
+  border: 1px solid rgba(var(--primary-rgb), 0.45);
   color: var(--accent-color);
 }
 .latest-try:hover {
@@ -672,18 +682,17 @@ h1, h2, h3, h4, h5, h6 {
   gap: 1.5rem;
 }
 .about .highlight-card {
-  background: rgba(99, 102, 241, 0.06);
-  border: 1px solid rgba(99, 102, 241, 0.2);
+  background: rgba(var(--primary-rgb), 0.06);
+  border: 1px solid rgba(var(--primary-rgb), 0.2);
   border-radius: 16px;
   padding: 1.5rem;
   display: flex;
   align-items: center;
   gap: 1rem;
-  transition: all 0.3s ease;
+  transition: all 0.15s var(--ease);
 }
 .about .highlight-card:hover {
-  transform: translateY(-2px);
-  border-color: rgba(99, 102, 241, 0.4);
+  border-color: rgba(var(--primary-rgb), 0.4);
   box-shadow: 0 4px 12px rgba(var(--shadow-rgb), 0.15);
 }
 .about .highlight-icon {
@@ -732,7 +741,7 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 0.8rem;
   font-weight: 600;
   color: var(--accent-color);
-  transition: transform 0.3s ease;
+  transition: transform 0.15s var(--ease);
 }
 .about .highlight-link:hover .highlight-more {
   transform: translateX(4px);
@@ -797,13 +806,12 @@ h1, h2, h3, h4, h5, h6 {
 .skills .category {
   background: var(--card-bg);
   border: 1px solid rgba(var(--tint-rgb), 0.1);
-  border-radius: 20px;
+  border-radius: 12px;
   padding: 2rem;
-  transition: all 0.3s ease;
+  transition: all 0.15s var(--ease);
 }
 .skills .category:hover {
-  transform: translateY(-2px);
-  border-color: rgba(99, 102, 241, 0.3);
+  border-color: rgba(var(--primary-rgb), 0.3);
   box-shadow: 0 8px 24px rgba(var(--shadow-rgb), 0.12);
 }
 .skills .category-header {
@@ -896,13 +904,12 @@ h1, h2, h3, h4, h5, h6 {
 .projects .project-card {
   background: var(--card-bg);
   border: 1px solid rgba(var(--tint-rgb), 0.1);
-  border-radius: 20px;
+  border-radius: 12px;
   overflow: hidden;
-  transition: all 0.3s ease;
+  transition: all 0.15s var(--ease);
 }
 .projects .project-card:hover {
-  transform: translateY(-2px);
-  border-color: rgba(99, 102, 241, 0.3);
+  border-color: rgba(var(--primary-rgb), 0.3);
   box-shadow: 0 8px 24px rgba(var(--shadow-rgb), 0.12);
 }
 .projects .project-image {
@@ -993,12 +1000,12 @@ h1, h2, h3, h4, h5, h6 {
 }
 .projects .tag {
   padding: 0.35rem 0.75rem;
-  background: rgba(99, 102, 241, 0.15);
+  background: rgba(var(--primary-rgb), 0.15);
   color: var(--accent-color);
-  border-radius: 20px;
+  border-radius: 12px;
   font-size: 0.8rem;
   font-weight: 500;
-  border: 1px solid rgba(99, 102, 241, 0.3);
+  border: 1px solid rgba(var(--primary-rgb), 0.3);
 }
 .projects .project-link {
   display: inline-flex;
@@ -1006,7 +1013,7 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--primary-color);
   font-weight: 600;
   font-size: 0.95rem;
-  transition: all 0.3s ease;
+  transition: all 0.15s var(--ease);
 }
 .projects .project-link:hover {
   color: var(--secondary-color);
@@ -1056,23 +1063,22 @@ h1, h2, h3, h4, h5, h6 {
 .hobbies .hobby-card {
   background: var(--card-bg);
   border: 1px solid rgba(var(--tint-rgb), 0.08);
-  border-radius: 20px;
+  border-radius: 12px;
   padding: 2rem 1.5rem;
   text-align: center;
-  transition: all 0.3s ease;
+  transition: all 0.15s var(--ease);
   cursor: default;
 }
 .hobbies .hobby-card:hover {
-  transform: translateY(-2px);
-  border-color: rgba(99, 102, 241, 0.3);
+  border-color: rgba(var(--primary-rgb), 0.3);
   box-shadow: 0 8px 24px rgba(var(--shadow-rgb), 0.12);
-  background: rgba(99, 102, 241, 0.06);
+  background: rgba(var(--primary-rgb), 0.06);
 }
 .hobbies .hobby-icon {
   font-size: 3rem;
   display: block;
   margin-bottom: 1rem;
-  transition: transform 0.3s ease;
+  transition: transform 0.15s var(--ease);
   color: var(--accent-color);
 }
 .hobbies .hobby-icon .icon {
@@ -1133,7 +1139,7 @@ h1, h2, h3, h4, h5, h6 {
 .competitions .competition-area {
   background: var(--card-bg);
   border: 1px solid rgba(var(--tint-rgb), 0.08);
-  border-radius: 20px;
+  border-radius: 12px;
   padding: 2rem;
 }
 .competitions .area-title {
@@ -1174,10 +1180,10 @@ h1, h2, h3, h4, h5, h6 {
   padding: 0.85rem 1rem;
   border-radius: 12px;
   background: rgba(var(--tint-rgb), 0.03);
-  transition: background 0.3s ease;
+  transition: background 0.15s var(--ease);
 }
 .competitions .competition-item:hover {
-  background: rgba(99, 102, 241, 0.1);
+  background: rgba(var(--primary-rgb), 0.1);
 }
 .competitions .competition-name {
   font-weight: 600;
@@ -1262,9 +1268,9 @@ h1, h2, h3, h4, h5, h6 {
   padding: 0.9rem 1.8rem;
   border-radius: 50px;
   background: var(--primary-color);
-  color: #fff;
+  color: var(--on-primary);
   font-weight: 600;
-  transition: background 0.3s ease;
+  transition: background 0.15s var(--ease);
 }
 .not-found .home-button:hover {
   background: var(--primary-hover);
@@ -1306,14 +1312,14 @@ h1, h2, h3, h4, h5, h6 {
   align-items: center;
   gap: 1rem;
   padding: 1rem 1.5rem;
-  background: rgba(99, 102, 241, 0.1);
-  border: 1px solid rgba(99, 102, 241, 0.2);
+  background: rgba(var(--primary-rgb), 0.1);
+  border: 1px solid rgba(var(--primary-rgb), 0.2);
   border-radius: 12px;
-  transition: all 0.3s ease;
+  transition: all 0.15s var(--ease);
 }
 .contact .contact-method:hover {
-  background: rgba(99, 102, 241, 0.2);
-  border-color: rgba(99, 102, 241, 0.4);
+  background: rgba(var(--primary-rgb), 0.2);
+  border-color: rgba(var(--primary-rgb), 0.4);
   transform: translateX(5px);
 }
 .contact .method-icon {
@@ -1328,7 +1334,7 @@ h1, h2, h3, h4, h5, h6 {
 .contact .form {
   background: var(--card-bg);
   border: 1px solid rgba(var(--tint-rgb), 0.1);
-  border-radius: 20px;
+  border-radius: 12px;
   padding: 2rem;
 }
 .contact .success-message {
@@ -1354,14 +1360,14 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--text-primary);
   font-size: 1rem;
   font-family: inherit;
-  transition: all 0.3s ease;
+  transition: all 0.15s var(--ease);
 }
 .contact .input:focus,
 .contact .textarea:focus {
   outline: none;
   border-color: var(--primary-color);
-  background: rgba(99, 102, 241, 0.1);
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+  background: rgba(var(--primary-rgb), 0.1);
+  box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.2);
 }
 .contact .input::placeholder,
 .contact .textarea::placeholder {
@@ -1375,7 +1381,7 @@ h1, h2, h3, h4, h5, h6 {
   width: 100%;
   padding: 1rem 2rem;
   background: var(--primary-color);
-  color: #fff;
+  color: var(--on-primary);
   border-radius: 10px;
   font-size: 1rem;
   font-weight: 600;
@@ -1383,14 +1389,14 @@ h1, h2, h3, h4, h5, h6 {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  transition: all 0.3s ease;
+  transition: all 0.15s var(--ease);
   box-shadow: 0 4px 12px rgba(var(--shadow-rgb), 0.15);
 }
 .contact .submit-button:hover {
   background: var(--primary-hover);
 }
 .contact .button-arrow {
-  transition: transform 0.3s ease;
+  transition: transform 0.15s var(--ease);
 }
 .contact .submit-button:hover .button-arrow {
   transform: translateX(5px);
@@ -1466,7 +1472,7 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--text-primary);
   font-size: 1rem;
   font-family: inherit;
-  transition: all 0.3s ease;
+  transition: all 0.15s var(--ease);
 }
 .blog-hub .search-input::placeholder,
 .competitions .search-input::placeholder,
@@ -1478,8 +1484,8 @@ h1, h2, h3, h4, h5, h6 {
 .projects .search-input:focus {
   outline: none;
   border-color: var(--primary-color);
-  background: rgba(99, 102, 241, 0.08);
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+  background: rgba(var(--primary-rgb), 0.08);
+  box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.2);
 }
 .blog-hub .filters,
 .projects .filters,
@@ -1502,12 +1508,12 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 500;
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all 0.15s var(--ease);
 }
 .blog-hub .filter-pill:hover,
 .projects .filter-pill:hover,
 .competitions .filter-pill:hover {
-  border-color: rgba(99, 102, 241, 0.4);
+  border-color: rgba(var(--primary-rgb), 0.4);
   color: var(--text-primary);
 }
 .blog-hub .filter-pill.active,
@@ -1515,7 +1521,7 @@ h1, h2, h3, h4, h5, h6 {
 .competitions .filter-pill.active {
   background: var(--primary-color);
   border-color: transparent;
-  color: #fff;
+  color: var(--on-primary);
 }
 .projects .filters,
 .competitions .filters {
@@ -1557,15 +1563,15 @@ h1, h2, h3, h4, h5, h6 {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 0.7rem center;
-  transition: all 0.3s ease;
+  transition: all 0.15s var(--ease);
 }
 .blog-hub .sort-select:hover {
-  border-color: rgba(99, 102, 241, 0.4);
+  border-color: rgba(var(--primary-rgb), 0.4);
 }
 .blog-hub .sort-select:focus {
   outline: none;
   border-color: var(--primary-color);
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+  box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.2);
 }
 .blog-hub .sort-select option {
   background: var(--background-dark);
@@ -1583,11 +1589,10 @@ h1, h2, h3, h4, h5, h6 {
   border: 1px solid rgba(var(--tint-rgb), 0.1);
   border-radius: 18px;
   overflow: hidden;
-  transition: all 0.3s ease;
+  transition: all 0.15s var(--ease);
 }
 .blog-hub .post-card:hover {
-  transform: translateY(-2px);
-  border-color: rgba(99, 102, 241, 0.3);
+  border-color: rgba(var(--primary-rgb), 0.3);
   box-shadow: 0 8px 24px rgba(var(--shadow-rgb), 0.12);
 }
 .blog-hub .card-image {
@@ -1600,7 +1605,7 @@ h1, h2, h3, h4, h5, h6 {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.4s ease;
+  transition: transform 0.15s var(--ease);
 }
 .blog-hub .card-placeholder {
   width: 100%;
@@ -1609,7 +1614,7 @@ h1, h2, h3, h4, h5, h6 {
   align-items: center;
   justify-content: center;
   background: var(--primary-color);
-  transition: transform 0.4s ease;
+  transition: transform 0.15s var(--ease);
 }
 .blog-hub .card-placeholder svg {
   width: 38%;
@@ -1661,9 +1666,9 @@ h1, h2, h3, h4, h5, h6 {
 }
 .blog-hub .card-tag {
   padding: 0.25rem 0.7rem;
-  background: rgba(99, 102, 241, 0.12);
+  background: rgba(var(--primary-rgb), 0.12);
   color: var(--accent-color);
-  border: 1px solid rgba(99, 102, 241, 0.3);
+  border: 1px solid rgba(var(--primary-rgb), 0.3);
   border-radius: 50px;
   font-size: 0.72rem;
   font-weight: 500;
@@ -1714,7 +1719,7 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 600;
   font-size: 0.95rem;
   margin-bottom: 2.5rem;
-  transition: all 0.3s ease;
+  transition: all 0.15s var(--ease);
 }
 .blog-post .back-link:hover {
   color: var(--primary-color);
@@ -1756,12 +1761,12 @@ h1, h2, h3, h4, h5, h6 {
 }
 .blog-post .tag {
   padding: 0.35rem 0.85rem;
-  background: rgba(99, 102, 241, 0.15);
+  background: rgba(var(--primary-rgb), 0.15);
   color: var(--accent-color);
-  border-radius: 20px;
+  border-radius: 12px;
   font-size: 0.8rem;
   font-weight: 500;
-  border: 1px solid rgba(99, 102, 241, 0.3);
+  border: 1px solid rgba(var(--primary-rgb), 0.3);
 }
 .blog-post .body {
   font-size: 1.1rem;
@@ -1810,19 +1815,19 @@ h1, h2, h3, h4, h5, h6 {
   margin-top: 3rem;
   padding: 2rem;
   text-align: center;
-  background: rgba(99, 102, 241, 0.06);
-  border: 1px solid rgba(99, 102, 241, 0.25);
-  border-radius: 20px;
+  background: rgba(var(--primary-rgb), 0.06);
+  border: 1px solid rgba(var(--primary-rgb), 0.25);
+  border-radius: 12px;
 }
 .blog-post .cta-button {
   display: inline-flex;
   align-items: center;
   padding: 0.85rem 2rem;
   background: var(--primary-color);
-  color: #fff;
+  color: var(--on-primary);
   font-weight: 600;
   border-radius: 12px;
-  transition: all 0.3s ease;
+  transition: all 0.15s var(--ease);
 }
 .blog-post .cta-button:hover {
   background: var(--primary-hover);
@@ -1853,8 +1858,8 @@ h1, h2, h3, h4, h5, h6 {
   gap: 1rem;
   margin: 2.5rem 0;
   padding: 1.5rem;
-  background: rgba(99, 102, 241, 0.06);
-  border: 1px solid rgba(99, 102, 241, 0.2);
+  background: rgba(var(--primary-rgb), 0.06);
+  border: 1px solid rgba(var(--primary-rgb), 0.2);
   border-radius: 16px;
 }
 .blog-post .stat {
@@ -1927,7 +1932,7 @@ h1, h2, h3, h4, h5, h6 {
 .blog-post .callout {
   margin: 2rem 0;
   padding: 1.5rem 1.75rem;
-  background: rgba(6, 182, 212, 0.06);
+  background: rgba(var(--accent-rgb), 0.06);
   border-left: 3px solid var(--accent-color);
   border-radius: 0 14px 14px 0;
 }
@@ -2028,12 +2033,11 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--text-secondary);
   border-radius: 12px;
   font-weight: 600;
-  transition: all 0.3s ease;
+  transition: all 0.15s var(--ease);
 }
 .blog-post .btn-outline:hover {
   border-color: var(--primary-color);
   color: var(--text-primary);
-  transform: translateY(-2px);
 }
 .blog-post .cta-sub {
   margin: 1.25rem 0 0;
@@ -2107,8 +2111,8 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 600;
   line-height: 1.2;
   color: var(--text-secondary);
-  background: rgba(99, 102, 241, 0.15);
-  border: 1px solid rgba(99, 102, 241, 0.3);
+  background: rgba(var(--primary-rgb), 0.15);
+  border: 1px solid rgba(var(--primary-rgb), 0.3);
   border-radius: 999px;
 }
 .blog-post .flow li + li::before {
@@ -2166,7 +2170,7 @@ h1, h2, h3, h4, h5, h6 {
   border-bottom: 1px solid rgba(var(--tint-rgb), 0.08);
 }
 .blog-post .body th {
-  background: rgba(99, 102, 241, 0.06);
+  background: rgba(var(--primary-rgb), 0.06);
   color: var(--text-primary);
   font-size: 0.78rem;
   font-weight: 700;
@@ -2199,8 +2203,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 .blog-post .compare-panel {
   padding: 1.1rem 1.25rem;
-  background: rgba(99, 102, 241, 0.06);
-  border: 1px solid rgba(99, 102, 241, 0.2);
+  background: rgba(var(--primary-rgb), 0.06);
+  border: 1px solid rgba(var(--primary-rgb), 0.2);
   border-radius: 16px;
 }
 .blog-post .compare-label {
@@ -2259,7 +2263,7 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 700;
   font-size: 1.1rem;
   line-height: 1.2;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+  transition: transform 0.15s var(--ease), box-shadow 0.15s var(--ease), filter 0.15s var(--ease);
 }
 .blog-post .social-btn svg {
   width: 30px;
@@ -2273,7 +2277,6 @@ h1, h2, h3, h4, h5, h6 {
   opacity: 0.85;
 }
 .blog-post .social-btn:hover {
-  transform: translateY(-2px);
   filter: brightness(1.1);
 }
 .blog-post .social-btn:focus-visible {
@@ -2406,7 +2409,7 @@ h1, h2, h3, h4, h5, h6 {
   border: 1px solid transparent;
   color: var(--text-body);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.15s var(--ease);
 }
 .reader-tools button:hover {
   background: rgba(var(--tint-rgb), 0.08);
@@ -2425,7 +2428,7 @@ h1, h2, h3, h4, h5, h6 {
 .reader-tools button.active {
   background: var(--primary-color);
   border-color: transparent;
-  color: #fff;
+  color: var(--on-primary);
 }
 .reader-tools button svg {
   width: 18px;
@@ -2522,7 +2525,7 @@ h1, h2, h3, h4, h5, h6 {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.15s var(--ease);
   flex-shrink: 0;
 }
 .nav-arrow svg {
@@ -2532,7 +2535,7 @@ h1, h2, h3, h4, h5, h6 {
 .nav-arrow:hover:not(:disabled) {
   background: var(--primary-color);
   border-color: transparent;
-  color: #fff;
+  color: var(--on-primary);
 }
 .nav-arrow:disabled {
   opacity: 0.3;
@@ -2622,13 +2625,12 @@ h1, h2, h3, h4, h5, h6 {
   border: 1px solid rgba(var(--tint-rgb), 0.1);
   border-radius: 12px;
   color: var(--text-muted);
-  transition: all 0.3s ease;
+  transition: all 0.15s var(--ease);
 }
 .footer .social-link:hover {
   background: var(--primary-color);
   border-color: transparent;
-  color: #fff;
-  transform: translateY(-2px);
+  color: var(--on-primary);
   box-shadow: 0 4px 12px rgba(var(--shadow-rgb), 0.15);
 }
 .footer .social-link svg {
@@ -2677,4 +2679,123 @@ h1, h2, h3, h4, h5, h6 {
 }
 @media (max-width: 480px) {
   html { font-size: 13px; }
+}
+
+/* =========================================================
+   Tactile buttons
+   Every main button (and the filter pills) shares one look: a solid
+   outline with a hard offset shadow. Hover nudges it toward its shadow,
+   and a click presses it flat, like a physical key. Placed last so it
+   overrides the older per-button rules above.
+   ========================================================= */
+.hero .cta,
+.contact .submit-button,
+.blog-post .cta-button,
+.latest-view,
+.not-found .home-button,
+.blog-post .btn-outline,
+.latest-try,
+.latest-all {
+  border: 2px solid var(--btn-ink);
+  border-radius: 8px;
+  box-shadow: 3px 3px 0 var(--btn-ink);
+  transition: transform 0.12s var(--ease), box-shadow 0.12s var(--ease),
+    background-color 0.12s var(--ease), color 0.12s var(--ease);
+}
+.hero .cta:hover,
+.contact .submit-button:hover,
+.blog-post .cta-button:hover,
+.latest-view:hover,
+.not-found .home-button:hover,
+.blog-post .btn-outline:hover,
+.latest-try:hover,
+.latest-all:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--btn-ink);
+}
+.hero .cta:active,
+.contact .submit-button:active,
+.blog-post .cta-button:active,
+.latest-view:active,
+.not-found .home-button:active,
+.blog-post .btn-outline:active,
+.latest-try:active,
+.latest-all:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--btn-ink);
+}
+/* Secondary buttons: card-coloured face instead of the blue one. */
+.blog-post .btn-outline,
+.latest-try,
+.latest-all {
+  background: var(--card-bg);
+  color: var(--text-primary);
+}
+.blog-post .btn-outline:hover,
+.latest-all:hover {
+  color: var(--text-primary);
+  border-color: var(--btn-ink);
+}
+.latest-try,
+.latest-try:hover {
+  color: var(--accent-color);
+  border-color: var(--btn-ink);
+}
+
+/* Filter pills: the same idea, smaller. The selected pill sits pressed in. */
+.blog-hub .filter-pill,
+.projects .filter-pill,
+.competitions .filter-pill {
+  border: 1.5px solid var(--btn-ink);
+  border-radius: 6px;
+  background: var(--card-bg);
+  color: var(--text-secondary);
+  box-shadow: 2px 2px 0 var(--btn-ink);
+  transition: transform 0.12s var(--ease), box-shadow 0.12s var(--ease),
+    background-color 0.12s var(--ease), color 0.12s var(--ease);
+}
+.blog-hub .filter-pill:hover,
+.projects .filter-pill:hover,
+.competitions .filter-pill:hover {
+  color: var(--text-primary);
+  border-color: var(--btn-ink);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--btn-ink);
+}
+.blog-hub .filter-pill.active,
+.projects .filter-pill.active,
+.competitions .filter-pill.active {
+  background: var(--primary-color);
+  color: var(--on-primary);
+  border-color: var(--btn-ink);
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--btn-ink);
+}
+
+/* Clear keyboard focus for all of the above. */
+.hero .cta:focus-visible,
+.contact .submit-button:focus-visible,
+.blog-post .cta-button:focus-visible,
+.latest-view:focus-visible,
+.not-found .home-button:focus-visible,
+.blog-post .btn-outline:focus-visible,
+.latest-try:focus-visible,
+.latest-all:focus-visible,
+.filter-pill:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .cta,
+  .contact .submit-button,
+  .blog-post .cta-button,
+  .latest-view,
+  .not-found .home-button,
+  .blog-post .btn-outline,
+  .latest-try,
+  .latest-all,
+  .filter-pill {
+    transition: none;
+  }
 }
