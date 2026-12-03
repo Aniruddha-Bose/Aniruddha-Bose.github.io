@@ -30,6 +30,7 @@
   --card-bg: #2b2c2f;
   /* Tactile buttons: outline + hard offset shadow colour, and the motion curve. */
   --btn-ink: #9aa0a6;
+  --card-ink: #5f6368;
   --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
   color-scheme: dark;
 }
@@ -58,6 +59,7 @@
   --shadow-rgb: 60, 64, 67;
   --card-bg: #ffffff;
   --btn-ink: #202124;
+  --card-ink: #3c4043;
   color-scheme: light;
 }
 
@@ -2831,6 +2833,75 @@ h1, h2, h3, h4, h5, h6 {
   .latest-try,
   .latest-all,
   .filter-pill {
+    transition: none;
+  }
+}
+
+/* Tags: a flat, square-edged variant of the tactile style. Tags aren't
+   clickable, so they keep a small fixed offset shadow and never move. */
+.blog-hub .card-tag,
+.blog-post .tag,
+.projects .tag {
+  border-radius: 2px;
+  background: rgba(var(--primary-rgb), 0.1);
+  color: var(--accent-color);
+  border: 1.5px solid rgba(var(--primary-rgb), 0.55);
+  box-shadow: 2px 2px 0 rgba(var(--primary-rgb), 0.55);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* Cards: straight-edged, with the tactile outline + hard offset shadow
+   (softer --card-ink so big cards don't feel heavy). Only the blog cards
+   are whole-card links, so only they nudge on hover and press on click. */
+.blog-hub .post-card,
+.projects .project-card,
+.latest-card,
+.about .highlight-card,
+.skills .category,
+.hobbies .hobby-card,
+.competitions .competition-area,
+.contact .form,
+.blog-post .snapshot div,
+.blog-post .intel-card {
+  border-radius: 3px;
+  border: 1.5px solid var(--card-ink);
+  box-shadow: 4px 4px 0 var(--card-ink);
+}
+.blog-hub .post-card:hover,
+.projects .project-card:hover,
+.latest-card:hover,
+.about .highlight-card:hover,
+.skills .category:hover,
+.hobbies .hobby-card:hover,
+.competitions .competition-area:hover,
+.contact .form:hover,
+.blog-post .snapshot div:hover,
+.blog-post .intel-card:hover {
+  border-color: var(--card-ink);
+  box-shadow: 4px 4px 0 var(--card-ink);
+}
+.blog-hub .post-card {
+  transition: transform 0.12s var(--ease), box-shadow 0.12s var(--ease);
+}
+.blog-hub .post-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--card-ink);
+}
+.blog-hub .post-card:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--card-ink);
+}
+/* Smaller boxes and labels inside cards get straight edges to match. */
+.competitions .competition-item,
+.about .info-card,
+.contact .contact-method,
+.blog-hub .card-kicker,
+.projects .project-badge {
+  border-radius: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .blog-hub .post-card {
     transition: none;
   }
 }
