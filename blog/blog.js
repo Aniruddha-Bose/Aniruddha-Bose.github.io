@@ -8,18 +8,18 @@ var TOPICS = ['All', 'Science', 'Tech', 'Projects', 'Stories'];
 
 // Placeholder shown when an article has no image (a minimalist browser glyph).
 var PLACEHOLDER_SVG =
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><circle cx="6" cy="6.5" r="0.5" fill="currentColor" stroke="none"/><circle cx="8.3" cy="6.5" r="0.5" fill="currentColor" stroke="none"/><circle cx="10.6" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>';
+  '<span class="ms" aria-hidden="true">web</span>';
 
 // Alternative placeholders an article can pick with its `icon` field.
 var PLACEHOLDER_ICONS = {
   gamepad:
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15.5" cy="11" r="0.6" fill="currentColor" stroke="none"/><circle cx="17.5" cy="13" r="0.6" fill="currentColor" stroke="none"/></svg>',
+    '<span class="ms" aria-hidden="true">sports_esports</span>',
 };
 
 var CALENDAR_SVG =
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>';
+  '<span class="ms" aria-hidden="true">calendar_today</span>';
 var CLOCK_SVG =
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>';
+  '<span class="ms" aria-hidden="true">schedule</span>';
 
 var state = { topic: 'All', query: '', sort: 'newest' };
 

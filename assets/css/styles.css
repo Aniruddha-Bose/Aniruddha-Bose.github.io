@@ -140,6 +140,41 @@ h1, h2, h3, h4, h5, h6 {
   vertical-align: -0.125em;
 }
 
+/* Google Material Symbols (Rounded), loaded from Google Fonts on each page.
+   Usage: <span class="ms" aria-hidden="true">search</span>. Sized by font-size,
+   so an icon matches the text around it unless a rule below sets a size. */
+.ms {
+  font-family: 'Material Symbols Rounded';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 1.2em;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  direction: ltr;
+  display: inline-block;
+  vertical-align: middle;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  user-select: none;
+}
+.ms.fill {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+/* Fixed sizes where the old icons had a set width/height. */
+.theme-toggle .ms { font-size: 20px; }
+.blog-hub .search-icon.ms,
+.projects .search-icon.ms,
+.competitions .search-icon.ms { font-size: 1.25rem; width: auto; height: auto; }
+.competitions .area-title .ms { font-size: 1.5rem; color: var(--accent-color); }
+.blog-hub .card-placeholder .ms { font-size: 4.5rem; color: rgba(255, 255, 255, 0.9); }
+.blog-hub .card-meta .ms { font-size: 1rem; }
+.reader-tools button .ms { font-size: 20px; }
+.nav-arrow .ms { font-size: 26px; }
+.footer .social-link .ms { font-size: 22px; }
+
 /* Reusable section title */
 .section-title {
   font-size: clamp(2rem, 4vw, 3rem);
