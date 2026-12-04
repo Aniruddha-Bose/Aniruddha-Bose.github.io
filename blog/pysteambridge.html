@@ -65,7 +65,7 @@
             <img class="post-hero" src="../assets/img/pysteambridge-cover.svg" alt="PySteamBridge, with a short Python code snippet" width="1200" height="630" />
 
             <p class="lead">
-              When I started integrating Steam into PixelRift, I needed a few basic features: achievements, ownership verification, the Steam overlay, and access to the player&rsquo;s Steam username and ID.
+              When I started integrating Steam into PixelRift, I needed a few basic features: achievements, ownership verification, the Steam overlay, and access to the player&rsquo;s Steam display name and ID.
             </p>
             <p>
               Since PixelRift is built using pygame, I needed a way to access the Steamworks SDK from Python. Unfortunately, Valve doesn&rsquo;t provide an official Python SDK.
@@ -271,7 +271,7 @@ from pysteambridge import STEAMWORKS</code></pre>
             <h3>Achievement syncing</h3>
             <p>PixelRift has ten Steam achievements, and PySteamBridge lets the game keep achievement progress in sync between Steam and its local save data.</p>
             <h3>Player information</h3>
-            <p>The library gets the player&rsquo;s Steam username and Steam ID, which PixelRift&rsquo;s account system uses.</p>
+            <p>The library gets the player&rsquo;s Steam display name and Steam ID, which PixelRift&rsquo;s account system uses.</p>
             <p>All of this is controlled by a build flag, so development and non-Steam builds can run without the Steamworks library or DLL at all.</p>
 
             <h2>What I Learned</h2>
