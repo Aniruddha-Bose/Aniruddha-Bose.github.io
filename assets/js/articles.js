@@ -4,6 +4,19 @@
 
 var ARTICLES = [
   {
+    url: 'pysteambridge.html',
+    section: 'Projects',
+    category: 'Game Dev',
+    title: 'How I Integrated Steamworks into Python Without a Compiler',
+    excerpt:
+      'Building PySteamBridge, a lightweight pure-Python Steamworks wrapper for PixelRift that talks to the flat C API through ctypes, so no C++ compiler is needed.',
+    image: '../assets/img/pysteambridge-cover.svg',
+    tags: ['Python', 'Steamworks', 'Game Dev', 'Open Source'],
+    published: '2026-12-04',
+    date: 'December 4, 2026',
+    readTime: '8 min read',
+  },
+  {
     url: 'online-anonymity.html',
     section: 'Tech',
     category: 'Privacy',

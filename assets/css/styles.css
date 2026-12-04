@@ -2187,6 +2187,40 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 1rem;
   line-height: 1.4;
 }
+/* Code in articles. Blocks use the tactile card look and scroll sideways on
+   narrow screens; inline code is a small tinted chip. System monospace fonts,
+   so nothing extra is downloaded. */
+.blog-post pre {
+  margin: 1.25rem 0 1.75rem;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  background: #17181b;
+  color: #e8eaed;
+  border: 1.5px solid var(--card-ink);
+  border-radius: 3px;
+  box-shadow: 4px 4px 0 var(--card-ink);
+  font-size: 0.86rem;
+  line-height: 1.65;
+  tab-size: 4;
+}
+.blog-post code {
+  font-family: Consolas, 'Cascadia Code', 'SF Mono', ui-monospace, Menlo, monospace;
+}
+.blog-post :not(pre) > code {
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+  background: rgba(var(--primary-rgb), 0.12);
+  color: var(--text-primary);
+  font-size: 0.88em;
+  word-break: break-word;
+}
+.blog-post pre code {
+  background: none;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
 /* Simple data table inside an article; scrolls sideways on narrow screens. */
 .blog-post .table-wrap {
   margin: 1.5rem 0 2rem;
