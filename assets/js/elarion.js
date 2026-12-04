@@ -15,6 +15,7 @@
   var prevBtn = document.getElementById('prev');
   var nextBtn = document.getElementById('next');
   var indicator = document.getElementById('page-indicator');
+  var progress = document.getElementById('reader-progress');
   var zoomInBtn = document.getElementById('zoom-in');
   var zoomOutBtn = document.getElementById('zoom-out');
   var zoomLabel = document.getElementById('zoom-label');
@@ -63,6 +64,7 @@
 
   function updateChrome() {
     indicator.textContent = 'Page ' + current + ' / ' + total;
+    if (progress) progress.style.width = (current / total) * 100 + '%';
     prevBtn.disabled = current <= 1 || animating;
     nextBtn.disabled = current >= total || animating;
     zoomLabel.textContent = Math.round(scale * 100) + '%';
