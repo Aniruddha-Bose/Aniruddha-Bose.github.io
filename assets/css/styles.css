@@ -2988,3 +2988,199 @@ h1, h2, h3, h4, h5, h6 {
     transition: none;
   }
 }
+
+/* =========================================================
+   Tactile interface: everything else
+   Brings the remaining controls and boxes into the same system as the
+   buttons, pills, tags and cards above:
+   - keys (things you click): outline + hard shadow, nudge on hover, press on click
+   - fields (things you type in): same outline + shadow; focus turns the shadow blue
+   - boxes and media: straight edges, outline, offset shadow (like cards)
+   - labels: square chips (like tags)
+   ========================================================= */
+
+/* --- Keys --- */
+.footer .social-link,
+.navbar .menu-toggle,
+.contact .contact-method,
+.blog-hub .sort-select,
+.blog-post .social-btn {
+  border: 1.5px solid var(--btn-ink);
+  border-radius: 6px;
+  box-shadow: 2px 2px 0 var(--btn-ink);
+  transition: transform 0.12s var(--ease), box-shadow 0.12s var(--ease),
+    background-color 0.12s var(--ease), color 0.12s var(--ease);
+}
+.footer .social-link,
+.navbar .menu-toggle,
+.contact .contact-method,
+.blog-hub .sort-select {
+  background-color: var(--card-bg);
+  color: var(--text-primary);
+}
+.footer .social-link:hover,
+.navbar .menu-toggle:hover,
+.contact .contact-method:hover,
+.blog-hub .sort-select:hover,
+.blog-post .social-btn:hover {
+  border-color: var(--btn-ink);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--btn-ink);
+}
+.footer .social-link:active,
+.navbar .menu-toggle:active,
+.navbar .menu-toggle.active,
+.contact .contact-method:active,
+.blog-post .social-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--btn-ink);
+}
+.footer .social-link:hover {
+  background: var(--primary-color);
+  color: var(--on-primary);
+}
+.contact .contact-method:hover {
+  background-color: var(--card-bg);
+}
+.blog-post .social-btn {
+  border-width: 2px;
+  box-shadow: 3px 3px 0 var(--btn-ink);
+  filter: none;
+}
+.blog-post .social-btn:hover {
+  filter: none;
+  box-shadow: 4px 4px 0 var(--btn-ink);
+}
+/* Menu button: a square key the size of the theme toggle. */
+.navbar .menu-toggle {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+}
+.navbar .menu-toggle .bar {
+  width: 18px;
+  border-radius: 0;
+}
+
+/* --- Fields --- */
+.blog-hub .search-input,
+.competitions .search-input,
+.projects .search-input,
+.contact .input,
+.contact .textarea {
+  background: var(--card-bg);
+  border: 1.5px solid var(--btn-ink);
+  border-radius: 6px;
+  box-shadow: 3px 3px 0 var(--btn-ink);
+  transition: box-shadow 0.12s var(--ease), border-color 0.12s var(--ease);
+}
+.blog-hub .search-input:focus,
+.competitions .search-input:focus,
+.projects .search-input:focus,
+.contact .input:focus,
+.contact .textarea:focus,
+.blog-hub .sort-select:focus-visible {
+  outline: none;
+  background: var(--card-bg);
+  border-color: var(--btn-ink);
+  box-shadow: 3px 3px 0 var(--primary-color);
+}
+.blog-hub .sort-select:focus {
+  outline: none;
+}
+
+/* Keyboard focus ring for the keys above. */
+.footer .social-link:focus-visible,
+.navbar .menu-toggle:focus-visible,
+.contact .contact-method:focus-visible,
+.blog-post .social-btn:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 3px;
+}
+
+/* --- Boxes and media --- */
+.hero .avatar,
+.blog-post .stats-strip,
+.blog-post .cta,
+.blog-post .callout,
+.blog-post .compare-panel,
+.blog-post .table-wrap,
+.blog-post .video-embed,
+.blog-post .post-hero,
+.blog-post .panel-media img,
+.blog-post .figure img {
+  border: 1.5px solid var(--card-ink);
+  border-radius: 3px;
+  box-shadow: 4px 4px 0 var(--card-ink);
+}
+.hero .avatar {
+  box-shadow: 8px 8px 0 var(--card-ink);
+}
+.blog-post .stats-strip,
+.blog-post .cta,
+.blog-post .compare-panel {
+  background: var(--card-bg);
+}
+/* The callout keeps its accent bar on the left. */
+.blog-post .callout {
+  background: var(--card-bg);
+  border-left: 4px solid var(--accent-color);
+}
+.contact .success-message {
+  border: 1.5px solid #22c55e;
+  border-radius: 3px;
+  box-shadow: 3px 3px 0 #22c55e;
+}
+
+/* Mobile dropdown menu: a card under the menu key. */
+@media (max-width: 900px) {
+  .navbar .nav-links {
+    border: 1.5px solid var(--card-ink);
+    border-radius: 3px;
+    box-shadow: 4px 4px 0 var(--card-ink);
+  }
+  .navbar .nav-links a {
+    border-radius: 2px;
+  }
+}
+
+/* --- Labels --- */
+/* Chips on top of images: solid, square, no frosted-glass blur. */
+.projects .project-badge,
+.blog-hub .card-kicker {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: var(--card-bg);
+  border: 1.5px solid var(--card-ink);
+  border-radius: 2px;
+  box-shadow: 2px 2px 0 var(--card-ink);
+}
+.projects .project-badge {
+  color: var(--text-primary);
+}
+.projects .project-badge::before {
+  border-radius: 0;
+}
+/* Flow steps read as a row of tags joined by arrows. */
+.blog-post .flow li {
+  border-radius: 2px;
+  background: rgba(var(--primary-rgb), 0.1);
+  border: 1.5px solid rgba(var(--primary-rgb), 0.55);
+  box-shadow: 2px 2px 0 rgba(var(--primary-rgb), 0.55);
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer .social-link,
+  .navbar .menu-toggle,
+  .contact .contact-method,
+  .blog-hub .sort-select,
+  .blog-post .social-btn {
+    transition: none;
+  }
+}
