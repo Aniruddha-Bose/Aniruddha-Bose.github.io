@@ -12,6 +12,9 @@
 
   function toFile(href) {
     var parts = href.match(/^([^?#]*)(.*)$/);
+    // Articles have no file of their own: they all render in blog/post.html.
+    var article = parts[1].match(/^\/blog\/([\w-]+)$/);
+    if (article) return root + 'blog/post.html?' + article[1] + parts[2].replace(/^\?/, '&');
     var path = parts[1].slice(1); // drop the leading /
     if (path === '' || /\/$/.test(path)) path += 'index.html';
     else if (!/\.[a-z0-9]+$/i.test(path)) path += '.html';
