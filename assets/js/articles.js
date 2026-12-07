@@ -1,6 +1,8 @@
 // Blog article data, shared by the blog page (blog/blog.js) and the home page highlights.
 // To add an article: create its HTML page in blog/ and add an entry below, with a
 // `section` of 'Science', 'Tech', 'Projects' or 'Stories'. URLs and images are relative to blog/.
+// Optional `imageClass`: 'logo' shows the whole image padded (for logos and pixel art)
+// instead of cropping it to fill the card.
 
 var ARTICLES = [
   {
@@ -10,7 +12,8 @@ var ARTICLES = [
     title: 'How I Integrated Steamworks into Python Without a Compiler',
     excerpt:
       'Building PySteamBridge, a lightweight pure-Python Steamworks wrapper for PixelRift that talks to the flat C API through ctypes, so no C++ compiler is needed.',
-    image: '../assets/img/pysteambridge-cover.svg',
+    image: '../assets/img/pysteambridge_highres.png',
+    imageClass: 'logo',
     tags: ['Python', 'Steamworks', 'Game Dev', 'Open Source'],
     published: '2026-12-04',
     date: 'December 4, 2026',

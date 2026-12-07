@@ -75,7 +75,9 @@ function cardHtml(article) {
     .join('');
 
   var media = article.image
-    ? '<img src="' + encodeURI(article.image) + '" alt="' + escapeHtml(article.title) + '" loading="lazy" />'
+    ? '<img src="' + encodeURI(article.image) + '"' +
+      (article.imageClass ? ' class="' + escapeHtml(article.imageClass) + '"' : '') +
+      ' alt="' + escapeHtml(article.title) + '" loading="lazy" />'
     : '<div class="card-placeholder">' + (PLACEHOLDER_ICONS[article.icon] || PLACEHOLDER_SVG) + '</div>';
 
   return (

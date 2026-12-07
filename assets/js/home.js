@@ -52,7 +52,7 @@
     fill(cards.article, {
       href: articleUrl(article),
       image: fromBlog(article.image),
-      imageClass: 'photo-top',
+      imageClass: article.imageClass || 'photo-top',
       kicker: 'Latest article',
       title: article.title,
       text: article.excerpt,
@@ -120,7 +120,7 @@
       fill(cards.competition, {
         href: href,
         image: own || (match ? fromBlog(match.image) : 'favicon.svg'),
-        imageClass: own ? '' : 'photo-top',
+        imageClass: own ? '' : (match && match.imageClass) || 'photo-top',
         kicker: 'Latest competition · ' + result,
         title: el.querySelector('.competition-name').textContent,
         text: text,
