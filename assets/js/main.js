@@ -1,5 +1,51 @@
 // Shared behaviour for all pages — no framework, no build step.
 
+// Browsing from disk: the site links with clean paths (/about, /blog/noteable), which
+// only work on a web server. When a page is opened as a file, point every such link at
+// the matching .html file instead. Does nothing on the live site.
+(function localLinks() {
+  if (location.protocol !== 'file:') return;
+  var script = document.currentScript;
+  var match = script && script.src.match(/^(.*\/)assets\/js\/main\.js/);
+  if (!match) return;
+  var root = match[1]; // the site folder, e.g. file:///home/me/site/
+
+  function toFile(href) {
+    var parts = href.match(/^([^?#]*)(.*)$/);
+    var path = parts[1].slice(1); // drop the leading /
+    if (path === '' || /\/$/.test(path)) path += 'index.html';
+    else if (!/\.[a-z0-9]+$/i.test(path)) path += '.html';
+    return root + path + parts[2];
+  }
+
+  function fix(a) {
+    var href = a.getAttribute('href');
+    if (href && href.charAt(0) === '/' && href.charAt(1) !== '/') {
+      a.setAttribute('href', toFile(href));
+    }
+  }
+
+  function fixAll(node) {
+    if (node.nodeType !== 1) return;
+    if (node.tagName === 'A') fix(node);
+    node.querySelectorAll('a[href^="/"]').forEach(fix);
+  }
+
+  fixAll(document.body);
+  // Links added or changed later (blog cards, the home page's Latest cards).
+  new MutationObserver(function (records) {
+    records.forEach(function (r) {
+      if (r.type === 'attributes') fix(r.target);
+      else r.addedNodes.forEach(fixAll);
+    });
+  }).observe(document.body, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['href'],
+  });
+})();
+
 // Navbar: add a solid background once the page is scrolled.
 (function navbarScroll() {
   var navbar = document.querySelector('.navbar');
