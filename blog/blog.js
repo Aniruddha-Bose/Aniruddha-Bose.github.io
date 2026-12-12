@@ -1,16 +1,12 @@
-// Science Explorer Blog: search/filter rendering.
-// Articles live in assets/js/articles.js (loaded before this file).
+// Blog hub: renders the article cards with search, filter and sort.
 
-// Broad sections shown as filter pills. Each article picks one with its `section` field;
-// a section only shows up once at least one article uses it. Specific topics still live
-// in each article's category/tags, which the search box matches.
+// Filter pills; a section shows once an article uses it.
 var TOPICS = ['All', 'Science', 'Tech', 'Projects', 'Stories'];
 
-// Placeholder shown when an article has no image (a minimalist browser glyph).
+// For articles with no image.
 var PLACEHOLDER_SVG =
   '<span class="ms" aria-hidden="true">web</span>';
 
-// Alternative placeholders an article can pick with its `icon` field.
 var PLACEHOLDER_ICONS = {
   gamepad:
     '<span class="ms" aria-hidden="true">sports_esports</span>',
@@ -23,8 +19,7 @@ var CLOCK_SVG =
 
 var state = { topic: 'All', query: '', sort: 'newest' };
 
-// ISO date strings (YYYY-MM-DD) sort correctly with plain string comparison,
-// so we can order by publish date without constructing Date objects.
+// YYYY-MM-DD dates sort correctly as strings.
 function sortArticles(list) {
   var sorted = list.slice();
   sorted.sort(function (a, b) {

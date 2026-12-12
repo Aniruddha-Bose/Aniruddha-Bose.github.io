@@ -1,7 +1,5 @@
-// Home page "Latest" cards: the newest project, article and competition.
-// Articles come from articles.js; projects and competitions are read from their pages
-// (newest data-date wins). If those pages can't be fetched (e.g. opened from disk),
-// the fallback content already in index.html stays as it is.
+// Home page Latest cards: newest article (articles.js) and newest project and
+// competition (by data-date on their pages). index.html holds the fallback.
 
 (function () {
   var cards = {};
@@ -10,7 +8,7 @@
   });
   if (!cards.project) return;
 
-  // Article images in articles.js are relative to blog/; make them relative to the root.
+  // articles.js image paths are relative to blog/.
   function fromBlog(path) {
     if (/^https?:/.test(path)) return path;
     return path.indexOf('../') === 0 ? path.slice(3) : 'blog/' + path;
@@ -42,7 +40,6 @@
     });
   }
 
-  // Latest article
   if (window.ARTICLES && ARTICLES.length) {
     var article = newest(
       ARTICLES.map(function (a) {
@@ -61,7 +58,6 @@
 
   if (!window.fetch) return;
 
-  // Latest project
   fetchPage('projects.html')
     .then(function (doc) {
       var items = [];
@@ -73,7 +69,6 @@
       var el = latest.el;
       var img = el.querySelector('.project-image img');
       var link = el.querySelector('.project-link');
-      // The project's own outside link (Try it / Download / Steam ...), if it has one.
       var external = el.querySelector('.project-link.external');
       var tryBtn = cards.project.querySelector('.latest-try');
       if (tryBtn) {
@@ -94,8 +89,7 @@
     })
     .catch(function () {});
 
-  // Latest competition (won or participated). Its picture is the item's own data-image
-  // if it has one, otherwise the entry article's image.
+  // Competition picture: its data-image, else the entry article's image.
   fetchPage('competitions.html')
     .then(function (doc) {
       var items = [];

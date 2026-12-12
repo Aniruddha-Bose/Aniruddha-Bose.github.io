@@ -1,5 +1,4 @@
-// Projects page: live search plus Open Source / Closed Source / Competitions filter.
-// Search matches each card's title, description and tags; sections with no matches hide.
+// Projects page search and filter.
 
 (function () {
   var input = document.getElementById('project-search');
@@ -20,7 +19,7 @@
         return;
       }
       var cards = group.querySelectorAll('.project-card');
-      // An empty section ("Nothing here yet.") only shows when not searching.
+      // Empty sections only show when not searching.
       if (!cards.length) {
         group.hidden = terms.length > 0;
         if (!group.hidden) shown++;

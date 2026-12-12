@@ -1,10 +1,9 @@
 /* =========================================================
-   Aniruddha Bose — Portfolio (plain HTML/CSS/JS, no build)
+   Aniruddha Bose: portfolio styles
    ========================================================= */
 
-/* Theme Colors — dark is the default; [data-theme="light"] swaps the palette.
-   Neutral greys with a single blue accent, in the style of Google's own
-   light and dark themes. The *-rgb tokens are bare "r, g, b" triples for rgba(). */
+/* Theme colours: dark by default, [data-theme="light"] swaps them.
+   *-rgb tokens are bare "r, g, b" triples for rgba(). */
 :root {
   --primary-color: #8ab4f8;
   --primary-hover: #aecbfa;
@@ -28,7 +27,7 @@
   --surface-deep-rgb: 32, 33, 36;
   --shadow-rgb: 0, 0, 0;
   --card-bg: #2b2c2f;
-  /* Tactile buttons: outline + hard offset shadow colour, and the motion curve. */
+  /* Tactile outline/shadow colours and the motion curve. */
   --btn-ink: #9aa0a6;
   --card-ink: #5f6368;
   --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
@@ -142,9 +141,7 @@ h1, h2, h3, h4, h5, h6 {
   vertical-align: -0.125em;
 }
 
-/* Google Material Symbols (Rounded), loaded from Google Fonts on each page.
-   Usage: <span class="ms" aria-hidden="true">search</span>. Sized by font-size,
-   so an icon matches the text around it unless a rule below sets a size. */
+/* Material Symbols: <span class="ms" aria-hidden="true">search</span> */
 .ms {
   font-family: 'Material Symbols Rounded';
   font-weight: normal;
@@ -247,8 +244,6 @@ h1, h2, h3, h4, h5, h6 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  /* Tactile key, like the filter pills: outline + hard offset shadow,
-     nudges up on hover and presses flat on click. */
   border-radius: 6px;
   background: var(--card-bg);
   border: 1.5px solid var(--btn-ink);
@@ -274,7 +269,7 @@ h1, h2, h3, h4, h5, h6 {
   width: 18px;
   height: 18px;
 }
-/* Show the icon for the mode you'd switch TO: sun in dark mode, moon in light mode. */
+/* Shows the mode you'd switch to. */
 .theme-toggle .icon-moon,
 [data-theme='light'] .theme-toggle .icon-sun {
   display: none;
@@ -895,7 +890,7 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--text-primary);
   font-weight: 600;
 }
-/* Where each skill shows up: links to the projects and articles that use it. */
+/* Links to where each skill is used. */
 .skills .skill-proof {
   color: var(--text-muted);
   font-size: 0.92rem;
@@ -966,7 +961,7 @@ h1, h2, h3, h4, h5, h6 {
   height: 200px;
   overflow: hidden;
 }
-/* Status badge over the top-left of the card image; the dot colour shows the status. */
+/* Status badge; the dot colour shows the status. */
 .projects .project-badge {
   position: absolute;
   top: 0.85rem;
@@ -1249,8 +1244,7 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 600;
   color: var(--text-secondary);
 }
-/* Bronze medal rank: bronze text with a light sweeping across it (same
-   sparkle-sweep animation as the gold "Always" on the About page). */
+/* Bronze rank, with the same sparkle sweep as About's "Always". */
 .rank-bronze {
   font-weight: 800;
   background: linear-gradient(110deg, #8a5a2b 0%, #cd7f32 35%, #ffd8a8 50%, #cd7f32 65%, #8a5a2b 100%);
@@ -2199,9 +2193,7 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 1rem;
   line-height: 1.4;
 }
-/* Code in articles. Blocks use the tactile card look and scroll sideways on
-   narrow screens; inline code is a small tinted chip. System monospace fonts,
-   so nothing extra is downloaded. */
+/* Code blocks and inline code (system monospace fonts). */
 .blog-post pre {
   margin: 1.25rem 0 1.75rem;
   padding: 1rem 1.25rem;
@@ -2233,7 +2225,7 @@ h1, h2, h3, h4, h5, h6 {
   font-size: inherit;
 }
 
-/* Simple data table inside an article; scrolls sideways on narrow screens. */
+/* Article tables scroll sideways on narrow screens. */
 .blog-post .table-wrap {
   margin: 1.5rem 0 2rem;
   overflow-x: auto;
@@ -2276,8 +2268,7 @@ h1, h2, h3, h4, h5, h6 {
   text-decoration: underline;
 }
 
-/* Side-by-side "Normal vs Dyslexia Mode" demo (NoteAble), in the same purple
-   panel style as the science articles' stats strip. */
+/* NoteAble's Normal vs Dyslexia Mode demo. */
 .blog-post .compare {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -2401,8 +2392,7 @@ h1, h2, h3, h4, h5, h6 {
   height: 100dvh;
   padding-top: 3.75rem;
 }
-/* The reader page is a focused view: no site navbar (the bar has
-   "Back to Blog"), so the book gets the whole height. */
+/* No site navbar: the book gets the full height. */
 .reader-page .navbar {
   display: none;
 }
@@ -2415,7 +2405,7 @@ h1, h2, h3, h4, h5, h6 {
   padding-top: 0;
   background: var(--background-dark);
 }
-/* Fullscreen shows only the book, the page arrows and a floating exit button. */
+/* Fullscreen: just the book, arrows and an exit button. */
 .reader.is-fullscreen .back-link,
 .reader.is-fullscreen .reader-title,
 .reader.is-fullscreen .reader-progress,
@@ -2453,7 +2443,7 @@ h1, h2, h3, h4, h5, h6 {
   padding: 0.55rem 1.25rem;
   background: var(--background-dark);
 }
-/* Thin reading-progress line under the bar (width set by elarion.js). */
+/* Reading progress line (width set by elarion.js). */
 .reader-progress {
   height: 3px;
   background: rgba(var(--tint-rgb), 0.1);
@@ -2487,7 +2477,7 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 0.75rem;
   color: var(--text-muted);
 }
-/* Toolbar: one tactile group (outline + offset shadow), like the buttons. */
+/* Toolbar */
 .reader-tools {
   justify-self: end;
   display: flex;
@@ -2574,9 +2564,7 @@ h1, h2, h3, h4, h5, h6 {
   min-height: 0;
   container-type: size;
 }
-/* Fit the page inside the stage, as tall as the screen allows: limited by
-   height, or by the width left over beside the two arrows (48px each + gaps,
-   plus room for the page's offset shadow). */
+/* As tall as fits, minus room for the two 48px arrows and the shadow. */
 .book-frame {
   --book-ratio: 1684 / 1191;
   position: relative;
@@ -2585,7 +2573,6 @@ h1, h2, h3, h4, h5, h6 {
   perspective: 2400px;
   flex-shrink: 0;
 }
-/* The page: straight edges, solid outline and hard offset shadow (tactile). */
 .page-viewport {
   position: absolute;
   inset: 0;
@@ -2802,11 +2789,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* =========================================================
-   Tactile buttons
-   Every main button (and the filter pills) shares one look: a solid
-   outline with a hard offset shadow. Hover nudges it toward its shadow,
-   and a click presses it flat, like a physical key. Placed last so it
-   overrides the older per-button rules above.
+   Tactile buttons: outline + hard shadow, lift on hover, press on click.
+   Placed last to override the per-button rules above.
    ========================================================= */
 .hero .cta,
 .contact .submit-button,
@@ -2862,7 +2846,7 @@ h1, h2, h3, h4, h5, h6 {
   border-color: var(--btn-ink);
 }
 
-/* Filter pills: the same idea, smaller. The selected pill sits pressed in. */
+/* Filter pills; the selected one sits pressed in. */
 .blog-hub .filter-pill,
 .projects .filter-pill,
 .competitions .filter-pill {
@@ -2920,8 +2904,7 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
-/* Tags: a flat, square-edged variant of the tactile style. Tags aren't
-   clickable, so they keep a small fixed offset shadow and never move. */
+/* Tags: not clickable, so they never move. */
 .blog-hub .card-tag,
 .blog-post .tag,
 .projects .tag {
@@ -2934,9 +2917,7 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: 0.01em;
 }
 
-/* Cards: straight-edged, with the tactile outline + hard offset shadow
-   (softer --card-ink so big cards don't feel heavy). Only the blog cards
-   are whole-card links, so only they nudge on hover and press on click. */
+/* Cards. Only blog cards are links, so only they move. */
 .blog-hub .post-card,
 .projects .project-card,
 .latest-card,
@@ -2975,7 +2956,7 @@ h1, h2, h3, h4, h5, h6 {
   transform: translate(3px, 3px);
   box-shadow: 1px 1px 0 var(--card-ink);
 }
-/* Smaller boxes and labels inside cards get straight edges to match. */
+/* Straight edges for small boxes inside cards. */
 .competitions .competition-item,
 .about .info-card,
 .contact .contact-method,
@@ -2991,12 +2972,8 @@ h1, h2, h3, h4, h5, h6 {
 
 /* =========================================================
    Tactile interface: everything else
-   Brings the remaining controls and boxes into the same system as the
-   buttons, pills, tags and cards above:
-   - keys (things you click): outline + hard shadow, nudge on hover, press on click
-   - fields (things you type in): same outline + shadow; focus turns the shadow blue
-   - boxes and media: straight edges, outline, offset shadow (like cards)
-   - labels: square chips (like tags)
+   Keys (click): lift and press. Fields (type): shadow turns blue on focus.
+   Boxes and media: like cards. Labels: like tags.
    ========================================================= */
 
 /* --- Keys --- */
@@ -3185,16 +3162,14 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
-/* Logos and pixel art (img.logo): show the whole image, padded on a plain
-   panel, with crisp pixels, instead of cropping it to fill the frame. */
+/* img.logo: whole image on a panel, crisp pixels, no cropping. */
 .projects .project-image img.logo,
 .blog-hub .card-image img.logo,
 .latest-media img.logo,
 .blog-post .post-hero.logo {
   object-fit: contain;
   image-rendering: pixelated;
-  /* Always a light panel: logos drawn for a light page (dark lettering)
-     would vanish on the dark theme's background. */
+  /* Light in both themes so dark lettering stays visible. */
   background: #f1f3f4;
 }
 .latest-media img.logo {

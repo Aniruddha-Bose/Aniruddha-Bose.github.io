@@ -1,5 +1,4 @@
-// Competitions page: live search plus an All / Participated / Won filter.
-// Search matches each competition's name, details and year; hides empty year groups.
+// Competitions page search and filter.
 
 (function () {
   var input = document.getElementById('competition-search');
@@ -13,13 +12,12 @@
   function filter() {
     var terms = input.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
 
-    // With one area picked, let it use the full width.
     grid.classList.toggle('single', current !== 'all');
 
     areas.forEach(function (area) {
       area.hidden = current !== 'all' && area.dataset.area !== current;
       var groups = area.querySelectorAll('.year-group');
-      if (!groups.length) return; // nothing listed yet — keep the placeholder as is
+      if (!groups.length) return; // keep the empty placeholder
 
       var areaMatches = 0;
       groups.forEach(function (group) {

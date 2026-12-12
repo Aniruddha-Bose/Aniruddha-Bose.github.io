@@ -1,25 +1,11 @@
-// Blog engine: one page for every article, built from each post's formatted text.
-//
-// There are no per-article HTML files. Two host pages run the engine:
-//   404.html        on the live site. /blog/<slug> has no file, so GitHub Pages serves
-//                   404.html, and the engine renders the article in place (the clean
-//                   URL stays in the address bar). Any other address stays a 404.
-//   blog/post.html  when the site is opened from disk, as post.html?<slug>
-//                   (main.js points /blog/<slug> links there).
-//
-// Each host loads ../assets/js/articles.js (title, date, read time, tags) and this
-// file, then calls Blog.route(), which loads posts/<slug>.js. That file calls
-// Blog.post('<slug>', String.raw`...text...`) to render the page, and then the engine
-// starts ../assets/js/main.js (navbar, theme, links).
-//
-// The text format is Markdown plus a few blocks for the site's article components.
-// See docs/aniruddha-science-blog/article-checklist.md for the full guide.
+// Blog engine: renders articles from blog/posts/<slug>.js.
+// Hosted by 404.html on the live site (/blog/<slug>) and blog/post.html?<slug> from disk.
+// Format guide: docs/aniruddha-science-blog/article-checklist.md
 
 var Blog = (function () {
   'use strict';
 
-  // Where this file was loaded from (…/blog/engine.js?v=…): post files and main.js
-  // are found relative to it, with the same ?v= version tag.
+  // Posts and main.js load relative to this file, with its ?v= tag.
   var SELF = document.currentScript ? document.currentScript.src : '';
   var BASE = SELF.replace(/engine\.js.*$/, '');
   var VERSION = (SELF.match(/\?.*$/) || [''])[0];
@@ -34,7 +20,7 @@ var Blog = (function () {
       .replace(/"/g, '&quot;');
   }
 
-  // Attributes written as {.class #id key=value key="a value"} after a line.
+  // {.class #id key=value}
   function parseAttrs(src) {
     var out = { classes: [], attrs: [] };
     var re = /\.([\w-]+)|#([\w-]+)|([\w-]+)=("[^"]*"|\S+)/g;
@@ -56,7 +42,6 @@ var Blog = (function () {
     return s;
   }
 
-  // Split a trailing {…} attribute block off a line.
   function splitAttrs(line) {
     var m = line.match(/^(.*?)\s*\{([^{}]*)\}\s*$/);
     if (m && /^\s*(\.|#|[\w-]+=)/.test(m[2])) return [m[1], parseAttrs(m[2])];
@@ -65,8 +50,7 @@ var Blog = (function () {
 
   /* ---------- inline formatting ---------- */
 
-  // **bold**, *italic*, `code`, [text](url), and raw inline HTML / entities as-is.
-  // A backslash escapes a character that would otherwise be formatting: \* \[ \`
+  // **bold**, *italic*, `code`, [text](url); \ escapes. Inline HTML passes through.
   function inline(text) {
     var slots = [];
     function hold(html) {
@@ -120,7 +104,6 @@ var Blog = (function () {
 
   var BLOCK_TAGS = /^<\/?(div|figure|section|ol|ul|dl|table|iframe|p|pre|blockquote|svg|aside|details|video|audio|h[1-6]|hr|br)\b/i;
 
-  // Render a list of lines into HTML.
   function blocks(lines) {
     var html = [];
     var i = 0;
@@ -138,7 +121,6 @@ var Blog = (function () {
 
       if (!t) { i++; continue; }
 
-      // Fenced code: ``` or ~~~
       var fence = t.match(/^(```|~~~)/);
       if (fence) {
         var code = [];
@@ -149,7 +131,7 @@ var Blog = (function () {
         continue;
       }
 
-      // Component block: :::name args … :::  (blocks can nest)
+      // :::name args ... ::: (can nest)
       var comp = t.match(/^:::\s*([\w-]+)\s*(.*)$/);
       if (comp) {
         var inner = [];
@@ -168,7 +150,7 @@ var Blog = (function () {
         continue;
       }
 
-      // Raw HTML block: runs to the next blank line.
+      // Raw HTML, up to the next blank line.
       if (BLOCK_TAGS.test(t)) {
         var raw = [];
         while (i < lines.length && lines[i].trim()) raw.push(lines[i++]);
@@ -176,7 +158,7 @@ var Blog = (function () {
         continue;
       }
 
-      // #### small section label, ## / ### headings
+      // #### is the small section label.
       var h = t.match(/^(#{1,6})\s+(.*)$/);
       if (h) {
         var hp = splitAttrs(h[2]);
@@ -191,7 +173,7 @@ var Blog = (function () {
         continue;
       }
 
-      // Image, optionally followed by "^ caption" lines (then it becomes a figure).
+      // Image; with "^ caption" lines it becomes a figure.
       if (IMAGE.test(t)) {
         var img = t;
         var cap = [];
@@ -206,7 +188,6 @@ var Blog = (function () {
         continue;
       }
 
-      // Table: | a | b | with a |---| line under the header.
       if (t.charAt(0) === '|' && i + 1 < lines.length && /^\|?[\s:|-]+\|?$/.test(lines[i + 1].trim())) {
         var rows = [];
         while (i < lines.length && lines[i].trim().charAt(0) === '|') rows.push(lines[i++].trim());
@@ -214,7 +195,6 @@ var Blog = (function () {
         continue;
       }
 
-      // Lists
       if (/^([-*]|\d+\.)\s+/.test(t)) {
         var ordered = /^\d+\./.test(t);
         var items = [];
@@ -233,16 +213,16 @@ var Blog = (function () {
         continue;
       }
 
-      // Quote; a last line starting with "— " is who said it.
+      // Quote; a last "-- name" line is the cite.
       if (t.charAt(0) === '>') {
         var q = [];
         while (i < lines.length && lines[i].trim().charAt(0) === '>') q.push(lines[i++].trim().replace(/^>\s?/, ''));
-        var cite = /^(—|--)\s/.test(q[q.length - 1]) ? q.pop().replace(/^(—|--)\s+/, '') : null;
+        var cite = /^--\s/.test(q[q.length - 1]) ? q.pop().replace(/^--\s+/, '') : null;
         html.push('<blockquote>' + inline(q.join('\n')) + (cite ? '\n<cite>' + inline(cite) + '</cite>' : '') + '</blockquote>');
         continue;
       }
 
-      // Buttons: "=> [Label](url)" lines. The first is the main button.
+      // "=> [Label](url)" buttons; the first is the primary one.
       if (/^=>\s/.test(t)) {
         var btns = [];
         while (i < lines.length && /^=>\s/.test(lines[i].trim())) {
@@ -253,7 +233,6 @@ var Blog = (function () {
         continue;
       }
 
-      // Paragraph: runs to the next blank line or block.
       var buf = [];
       while (i < lines.length && lines[i].trim() && !startsBlock(lines[i].trim())) buf.push(lines[i++]);
       para(buf);
@@ -289,7 +268,7 @@ var Blog = (function () {
   }
 
   var COMPONENTS = {
-    // :::stats  — one "value | label" per line
+    // value | label
     stats: function (lines) {
       return '<div class="stats-strip">' + nonEmpty(lines).map(function (l) {
         var p = l.split('|');
@@ -298,7 +277,7 @@ var Blog = (function () {
       }).join('') + '</div>';
     },
 
-    // :::panel [reverse] — an image (+ "^ credit") beside text
+    // image + "^ credit" beside text
     panel: function (lines, args) {
       var rest = [];
       var img = null;
@@ -315,14 +294,13 @@ var Blog = (function () {
         '</div><div class="panel-text">' + blocks(rest) + '</div></div>';
     },
 
-    // :::callout Label
     callout: function (lines, label) {
       return '<div class="callout">' +
         (label ? '<div class="callout-lbl">' + inline(label) + '</div>' : '') +
         blocks(lines) + '</div>';
     },
 
-    // :::flow Description — "- step" lines, drawn as a chain of steps
+    // "- step" lines
     flow: function (lines, label) {
       return '<ol class="flow"' + (label ? ' aria-label="' + escapeHtml(label) + '"' : '') + '>' +
         nonEmpty(lines).map(function (l) {
@@ -330,7 +308,7 @@ var Blog = (function () {
         }).join('') + '</ol>';
     },
 
-    // :::snapshot — "Key: value" lines
+    // Key: value
     snapshot: function (lines) {
       return '<dl class="snapshot">' + nonEmpty(lines).map(function (l) {
         var k = l.indexOf(':');
@@ -338,14 +316,13 @@ var Blog = (function () {
       }).join('') + '</dl>';
     },
 
-    // :::cta Eyebrow — the closing call-to-action box
     cta: function (lines, eyebrow) {
       return '<div class="cta">' +
         (eyebrow ? '<div class="cta-eye">' + inline(eyebrow) + '</div>' : '') +
         blocks(lines) + '</div>';
     },
 
-    // :::intel Kicker — "## Heading", then cards: "### Title", "badge: …", "- facts"
+    // ## heading, then cards: ### title, badge: ..., - facts
     intel: function (lines, kicker) {
       var heading = '';
       var cards = [];
@@ -398,7 +375,7 @@ var Blog = (function () {
     '<p class="made-with">Made with <span class="heart"><span class="ms fill" aria-hidden="true">favorite</span></span> and code</p>' +
     '</div></div></footer>';
 
-  // "---" front matter at the top of a post: "key: value" lines.
+  // --- front matter: key: value lines ---
   function frontMatter(text) {
     var meta = {};
     var m = text.match(/^\s*---\s*\n([\s\S]*?)\n---\s*\n/);
@@ -416,7 +393,7 @@ var Blog = (function () {
     })[0];
   }
 
-  // Which article this address is for: post.html?<slug>, or /blog/<slug> on the live site.
+  // post.html?<slug>, or /blog/<slug> on the live site.
   function currentSlug() {
     var q = location.search.replace(/^\?/, '').split('&')[0];
     if (q) return decodeURIComponent(q);
@@ -430,7 +407,7 @@ var Blog = (function () {
     var slug = currentSlug();
     var info = slug && find(slug);
     if (!info) return notFound();
-    // An article with its own page (the Elarion book reader) just goes there.
+    // Has its own page (the Elarion reader).
     if (info.standalone) {
       location.replace(new URL(info.url, BASE).href);
       return;
@@ -443,9 +420,9 @@ var Blog = (function () {
   }
 
   function notFound() {
-    // On 404.html the not-found page is already there; on post.html, draw one.
+    // 404.html already shows one.
     if (!document.querySelector('.not-found')) {
-      document.title = 'Article Not Found | Aniruddha Bose';
+      document.title = "Aniruddha's Blog | Article Not Found";
       document.body.innerHTML =
         NAV +
         '<main class="page"><section class="not-found"><div class="container">' +
@@ -460,7 +437,6 @@ var Blog = (function () {
 
   var finished = false;
 
-  // Show the page and start the shared page script (navbar, theme toggle, links).
   function finish() {
     if (finished) return;
     finished = true;
@@ -472,7 +448,7 @@ var Blog = (function () {
 
   function post(slug, text) {
     if (slug !== wanted) return;
-    // In String.raw`…`, a backtick is written \` (and ${ as \${).
+    // Inside String.raw, ` is written \` and ${ as \${.
     text = text.replace(/\\`/g, '`').replace(/\\\$\{/g, '${').replace(/\r\n?/g, '\n');
     var fm = frontMatter(text);
     var meta = fm[0];
@@ -483,7 +459,7 @@ var Blog = (function () {
     var readTime = meta.readTime || info.readTime || '';
     var tags = meta.tags ? meta.tags.split(',').map(function (s) { return s.trim(); }) : info.tags || [];
 
-    if (title) document.title = title.replace(/<[^>]+>/g, '') + ' | Aniruddha Bose';
+    if (title) document.title = "Aniruddha's Blog | " + title.replace(/<[^>]+>/g, '');
     var description = meta.description || info.excerpt;
     var descTag = document.querySelector('meta[name="description"]');
     if (description && descTag) descTag.setAttribute('content', description);

@@ -1,8 +1,6 @@
-// Shared behaviour for all pages — no framework, no build step.
+// Shared behaviour for every page.
 
-// Browsing from disk: the site links with clean paths (/about, /blog/noteable), which
-// only work on a web server. When a page is opened as a file, point every such link at
-// the matching .html file instead. Does nothing on the live site.
+// Opened from disk: point clean links (/about, /blog/x) at the actual files.
 (function localLinks() {
   if (location.protocol !== 'file:') return;
   var script = document.currentScript;
@@ -12,7 +10,7 @@
 
   function toFile(href) {
     var parts = href.match(/^([^?#]*)(.*)$/);
-    // Articles have no file of their own: they all render in blog/post.html.
+    // Articles all render in blog/post.html.
     var article = parts[1].match(/^\/blog\/([\w-]+)$/);
     if (article) return root + 'blog/post.html?' + article[1] + parts[2].replace(/^\?/, '&');
     var path = parts[1].slice(1); // drop the leading /
@@ -35,7 +33,7 @@
   }
 
   fixAll(document.body);
-  // Links added or changed later (blog cards, the home page's Latest cards).
+  // Also links added later by other scripts.
   new MutationObserver(function (records) {
     records.forEach(function (r) {
       if (r.type === 'attributes') fix(r.target);
@@ -49,7 +47,7 @@
   });
 })();
 
-// Navbar: add a solid background once the page is scrolled.
+// Solid navbar once scrolled.
 (function navbarScroll() {
   var navbar = document.querySelector('.navbar');
   if (!navbar) return;
@@ -64,8 +62,7 @@
   onScroll();
 })();
 
-// Light/dark theme toggle. The <head> of each page sets data-theme before the page
-// paints (saved choice, else the device setting); this just flips it and remembers.
+// Theme toggle. The initial theme is set by the inline script in each <head>.
 (function themeToggle() {
   var button = document.querySelector('.theme-toggle');
   if (!button) return;
@@ -87,7 +84,6 @@
   label();
 })();
 
-// Mobile menu toggle.
 (function mobileMenu() {
   var toggle = document.querySelector('.menu-toggle');
   var links = document.querySelector('.nav-links');
@@ -103,7 +99,7 @@
     links.classList.toggle('open');
   });
 
-  // Close the menu when a link is tapped, on a tap outside it, or on Escape.
+  // Close on link tap, outside tap or Escape.
   links.querySelectorAll('a').forEach(function (link) {
     link.addEventListener('click', close);
   });
@@ -115,7 +111,7 @@
   });
 })();
 
-// Contact form: show a friendly success message (no backend).
+// Contact form has no backend: just show the thank-you message.
 (function contactForm() {
   var form = document.querySelector('.contact .form');
   if (!form) return;
@@ -133,8 +129,7 @@
   });
 })();
 
-// Project counter: count the cards on the Projects page so the number never goes stale.
-// The number written in the HTML is the fallback (e.g. when opened from disk, where fetch is blocked).
+// Live project count; the number in the HTML is the fallback.
 (function projectCount() {
   var targets = document.querySelectorAll('[data-project-count]');
   if (!targets.length || !window.fetch) return;
@@ -154,7 +149,6 @@
     .catch(function () {});
 })();
 
-// Stamp the current year into any [data-year] element.
 (function currentYear() {
   var year = String(new Date().getFullYear());
   document.querySelectorAll('[data-year]').forEach(function (el) {

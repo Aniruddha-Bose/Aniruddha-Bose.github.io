@@ -1,9 +1,6 @@
-// Blog article data, shared by the blog page (blog/blog.js) and the home page highlights.
-// To add an article: create its HTML page in blog/ and add an entry below, with a
-// `section` of 'Science', 'Tech', 'Projects' or 'Stories'. URLs and images are relative to blog/.
-// Optional `standalone: true`: the article has its own page instead of a post in blog/posts/.
-// Optional `imageClass`: 'logo' shows the whole image padded (for logos and pixel art)
-// instead of cropping it to fill the card.
+// Article list for the blog hub, the home page and the blog engine.
+// Paths are relative to blog/. section: Science | Tech | Projects | Stories.
+// Optional: standalone: true (own page, no post file), imageClass: 'logo' (uncropped image).
 
 var ARTICLES = [
   {
@@ -87,7 +84,7 @@ var ARTICLES = [
   },
   {
     url: 'elarion.html',
-    standalone: true, // its own page (the book reader), not an engine post
+    standalone: true,
     section: 'Stories',
     category: 'Fiction',
     title: 'The Shadow of Elarion',

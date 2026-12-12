@@ -117,7 +117,7 @@ badge: Supermassive · Millions to Billions of Solar Masses
 We've seen the shadow of a black hole, and we've picked up the spacetime ripples from two of them colliding. India's own AstroSat watches them eat matter in X-ray light. The biggest questions are still open, though. Nobody knows what happens inside, whether information survives, or if quantum mechanics and gravity can ever be unified. Someone from the next generation of physicists is going to have to figure that out, and it could be you.
 
 > "Not only does God play dice, but He sometimes throws them where they cannot be seen."
-> — Stephen Hawking, on black holes and quantum mechanics
+> -- Stephen Hawking, on black holes and quantum mechanics
 
 => [More Articles →](/blog/)
 => [See My Projects](/projects)

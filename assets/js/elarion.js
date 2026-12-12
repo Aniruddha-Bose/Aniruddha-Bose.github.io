@@ -1,5 +1,4 @@
-// "The Shadow of Elarion" — page-flip book reader.
-// Vanilla JS: prev/next with a 3D page-turn animation, zoom, and hand-tool panning.
+// Book reader for The Shadow of Elarion: page flip, zoom, panning, fullscreen.
 
 (function () {
   var frame = document.getElementById('book-frame');
@@ -90,15 +89,13 @@
 
     var fromDeg, toDeg;
     if (dir === 1) {
-      // Forward: the flipping page shows the CURRENT page and turns away,
-      // revealing the TARGET page placed underneath.
+      // Forward: the current page turns away to reveal the next one.
       fimg.src = src(current);
       img.src = src(target);
       fromDeg = 0;
       toDeg = -180;
     } else {
-      // Backward: the flipping page shows the TARGET (previous) page and
-      // swings in from the spine over the still-visible current page.
+      // Backward: the previous page swings in over the current one.
       fimg.src = src(target);
       fromDeg = -180;
       toDeg = 0;
