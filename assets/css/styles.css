@@ -3473,3 +3473,8 @@ h1, h2, h3, h4, h5, h6 {
     break-inside: avoid;
   }
 }
+
+/* Email links: shown only when SHOW_EMAIL is true in main.js */
+[data-email][hidden] {
+  display: none !important;
+}

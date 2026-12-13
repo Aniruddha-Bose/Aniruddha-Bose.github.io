@@ -1,5 +1,17 @@
 // Shared behaviour for every page.
 
+// Email links (footer and contact page) stay hidden until SHOW_EMAIL is true.
+var SHOW_EMAIL = false;
+var EMAIL = 'aniruddha.bose@example.com';
+
+(function emailLinks() {
+  if (!SHOW_EMAIL) return;
+  document.querySelectorAll('[data-email]').forEach(function (a) {
+    a.href = 'mailto:' + EMAIL;
+    a.hidden = false;
+  });
+})();
+
 // Opened from disk: point clean links (/about, /blog/x) at the actual files.
 (function localLinks() {
   if (location.protocol !== 'file:') return;
