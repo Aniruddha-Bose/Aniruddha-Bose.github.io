@@ -1,6 +1,6 @@
 // Blog engine: renders articles from blog/posts/<slug>.js.
 // Hosted by 404.html on the live site (/blog/<slug>) and blog/post.html?<slug> from disk.
-// Format guide: docs/aniruddha-science-blog/article-checklist.md
+// Format guide: docs/article-checklist.md
 
 var Blog = (function () {
   'use strict';
@@ -472,7 +472,7 @@ var Blog = (function () {
       '</div><h1 class="post-title">' + inline(title) + '</h1>' +
       (meta.subtitle ? '<p class="post-subtitle">' + inline(meta.subtitle) + '</p>' : '') +
       (tags.length ? '<div class="tags">' + tags.map(function (t) {
-        return '<span class="tag">' + escapeHtml(t) + '</span>';
+        return '<a class="tag" href="/blog/?tag=' + encodeURIComponent(t) + '">' + escapeHtml(t) + '</a>';
       }).join('') + '</div>' : '') +
       '</header>';
 
@@ -482,10 +482,59 @@ var Blog = (function () {
       '<a href="/blog/" class="back-link">&larr; Back to Blog</a>' +
       header +
       '<div class="body">' + blocks(fm[1].split('\n')) + '</div>' +
+      related(slug, info) +
       '</article></section></main>' +
+      '<button class="to-top" type="button" aria-label="Back to top" hidden>&uarr;</button>' +
       FOOTER;
     window.scrollTo(0, 0);
+    backToTop();
     finish();
+  }
+
+  // Up to 3 articles ranked by shared tags, then same section, then newest.
+  function related(slug, info) {
+    var tags = info.tags || [];
+    var picks = (window.ARTICLES || [])
+      .filter(function (a) { return a.url !== slug + '.html'; })
+      .map(function (a) {
+        var shared = (a.tags || []).filter(function (t) { return tags.indexOf(t) !== -1; }).length;
+        return { a: a, score: shared * 2 + (a.section === info.section ? 1 : 0) };
+      })
+      .filter(function (x) { return x.score > 0; })
+      .sort(function (x, y) {
+        return y.score - x.score || (y.a.published > x.a.published ? 1 : y.a.published < x.a.published ? -1 : 0);
+      })
+      .slice(0, 3);
+    if (!picks.length) return '';
+    return '<section class="related"><h2>More like this</h2><div class="related-grid">' +
+      picks.map(function (x) {
+        var a = x.a;
+        return '<a class="related-card" href="/blog/' + a.url.replace(/\.html$/, '') + '">' +
+          '<div class="related-image"><img src="' + escapeHtml(a.image) + '"' +
+          (a.imageClass ? ' class="' + escapeHtml(a.imageClass) + '"' : '') +
+          ' alt="" loading="lazy" /></div>' +
+          '<div class="related-body"><span class="related-kicker">' + escapeHtml(a.category) + '</span>' +
+          '<h3>' + escapeHtml(a.title) + '</h3>' +
+          '<span class="related-meta">' + escapeHtml(a.date) + ' &middot; ' + escapeHtml(a.readTime) + '</span>' +
+          '</div></a>';
+      }).join('') +
+      '</div></section>';
+  }
+
+  // Shown on long articles once you've scrolled a screen or two.
+  function backToTop() {
+    var btn = document.querySelector('.to-top');
+    function update() {
+      var long = document.documentElement.scrollHeight > window.innerHeight * 2.5;
+      btn.hidden = !(long && window.scrollY > window.innerHeight * 1.5);
+    }
+    btn.addEventListener('click', function () {
+      var smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+    });
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
   }
 
   return { route: route, post: post, render: blocks, inline: inline };

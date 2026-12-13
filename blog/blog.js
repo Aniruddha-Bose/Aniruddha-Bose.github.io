@@ -17,7 +17,13 @@ var CALENDAR_SVG =
 var CLOCK_SVG =
   '<span class="ms" aria-hidden="true">schedule</span>';
 
-var state = { topic: 'All', query: '', sort: 'newest' };
+// ?tag=Python (from an article's tag links) filters to that tag.
+var state = {
+  topic: 'All',
+  query: '',
+  sort: 'newest',
+  tag: new URLSearchParams(location.search).get('tag') || '',
+};
 
 // YYYY-MM-DD dates sort correctly as strings.
 function sortArticles(list) {
@@ -46,6 +52,7 @@ function escapeHtml(text) {
 
 function matchesFilters(article) {
   if (state.topic !== 'All' && article.section !== state.topic) return false;
+  if (state.tag && article.tags.indexOf(state.tag) === -1) return false;
   var q = state.query.trim().toLowerCase();
   if (q) {
     var haystack = (
@@ -107,6 +114,24 @@ function render() {
 
   var word = matches.length === 1 ? 'article' : 'articles';
   count.textContent = matches.length + ' ' + word + ' found';
+  renderTagFilter();
+}
+
+function renderTagFilter() {
+  var box = document.getElementById('tag-filter');
+  if (!box) return;
+  box.hidden = !state.tag;
+  if (!state.tag) return;
+  box.innerHTML =
+    'Tagged <span class="tag-filter-name">' + escapeHtml(state.tag) + '</span>' +
+    '<button type="button" class="tag-filter-clear" aria-label="Show all tags">&times;</button>';
+  box.querySelector('button').addEventListener('click', function () {
+    state.tag = '';
+    try {
+      history.replaceState(null, '', location.pathname);
+    } catch (e) {}
+    render();
+  });
 }
 
 function buildFilters() {
