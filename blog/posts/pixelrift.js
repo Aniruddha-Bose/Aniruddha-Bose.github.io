@@ -154,7 +154,7 @@ It showed me how fast a game can go from one program on your computer to somethi
 
 Some of the most useful stuff I’ve learned is what happens after you **finish a build** and before you can actually **ship it**.
 
-I’m getting PixelRift ready to release on Steam, and that came with its own set of steps:
+Getting PixelRift released on Steam came with its own set of steps:
 
 :::flow Steam release pipeline
 - Game build
@@ -217,12 +217,12 @@ Getting all of it to work **together** is the hard part.
 
 ## Follow PixelRift
 
-If you want to see how it’s going, I post dev updates, gameplay previews and news here as I get closer to release.
+If you want to see how it’s going, I post updates, gameplay videos and news here.
 
 <div class="social-btns">
 <a class="social-btn steam" href="https://store.steampowered.com/app/4846670/PixelRift/" rel="noopener noreferrer" target="_blank">
 <svg aria-hidden="true" fill="currentColor" viewbox="0 0 24 24"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"></path></svg>
-<span><small>Wishlist on</small>Steam</span>
+<span><small>Get it on</small>Steam</span>
 </a>
 <a class="social-btn discord" href="https://discord.com/invite/kE9Crzmahv" rel="noopener noreferrer" target="_blank">
 <svg aria-hidden="true" fill="currentColor" viewbox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"></path></svg>
@@ -244,11 +244,11 @@ I’ve built levels, coded mechanics, made enemies, redrawn a lot of art, though
 
 The main thing I’ve learned is that finishing something this big takes more than getting the code to run. You have to keep testing, keep changing things and keep deciding how dozens of separate parts should fit together.
 
-There’s still stuff to build, balance and fix before it comes out.
+Now that it’s out, there’s still stuff to build, balance and fix.
 
 I think that’s exactly why it’s the project I’ve learned the most from.
 
-**I’m building it from the ground up, from the first line of code all the way to the Steam page.**
+**I built it from the ground up, from the first line of code all the way to the Steam page.**
 
 ## Project Snapshot
 
@@ -259,14 +259,14 @@ Technology: Python, Pygame-CE, Firebase
 Platform: Windows
 Distribution: Steam
 Steam App ID: 4846670
-Status: In Development
-Target Release: December 2026
+Status: Released
+Released: December 2026
 :::
 
-:::cta Coming December 2026
-## PixelRift is releasing in December 2026! Stay tuned!
+:::cta Out Now
+## PixelRift is out now on Steam!
 
-=> [Wishlist on Steam →](https://store.steampowered.com/app/4846670/PixelRift/)
+=> [Get it on Steam →](https://store.steampowered.com/app/4846670/PixelRift/)
 => [More Articles](/blog/)
 :::
 `);
