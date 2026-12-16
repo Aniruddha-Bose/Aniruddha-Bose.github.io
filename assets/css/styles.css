@@ -3478,3 +3478,19 @@ h1, h2, h3, h4, h5, h6 {
 [data-email][hidden] {
   display: none !important;
 }
+
+/* "Updated" notice under an article title (front matter: updated, updateNote) */
+.blog-post .post-updated {
+  margin: 0 0 1.5rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  background: var(--card-bg);
+  border: 1.5px solid var(--card-ink);
+  border-left: 4px solid var(--accent-color);
+  border-radius: 3px;
+  box-shadow: 3px 3px 0 var(--card-ink);
+}
+.blog-post .post-updated strong {
+  color: var(--accent-color);
+}

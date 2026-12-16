@@ -471,6 +471,8 @@ var Blog = (function () {
       (readTime ? '<span>' + escapeHtml(readTime) + '</span>' : '') +
       '</div><h1 class="post-title">' + inline(title) + '</h1>' +
       (meta.subtitle ? '<p class="post-subtitle">' + inline(meta.subtitle) + '</p>' : '') +
+      (meta.updated ? '<p class="post-updated"><strong>Updated ' + escapeHtml(meta.updated) + '</strong>' +
+        (meta.updateNote ? ' ' + inline(meta.updateNote) : '') + '</p>' : '') +
       (tags.length ? '<div class="tags">' + tags.map(function (t) {
         return '<a class="tag" href="/blog/?tag=' + encodeURIComponent(t) + '">' + escapeHtml(t) + '</a>';
       }).join('') + '</div>' : '') +

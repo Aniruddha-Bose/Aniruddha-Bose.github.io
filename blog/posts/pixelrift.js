@@ -1,6 +1,8 @@
 Blog.post('pixelrift', String.raw`
 ---
-subtitle: How a small idea turned into a full 2D pixel-art platformer, made in Python and Pygame and on its way to Steam.
+subtitle: How a small idea turned into a full 2D pixel-art platformer, made in Python and Pygame and now out on Steam.
+updated: December 2026
+updateNote: PixelRift is now released on Steam, so this article has been updated to match.
 ---
 
 ![PixelRift title art over forest, desert, polar and cave scenery](../assets/img/pixelrift.jpg) {.post-hero .pixel width=460 height=215}
