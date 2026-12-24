@@ -1,0 +1,752 @@
+/* =========================================================
+   Pixel Quest: the site in the style of the Pixel Quest desktop theme.
+   Sweetie-16 colours, Ark Pixel and Departure Mono fonts, stepped pixel
+   frames with a hard shadow, 1-bit icons (pixel-icons.css) and the theme's
+   cursors and wallpaper. Loaded after styles.css; remove the two pixel*.css
+   links from a page to get the plain look back.
+   ========================================================= */
+
+/* --- Pixel grid ---
+   --dpx is one device pixel in CSS px (set in each page's <head>).
+   --pf is the font size at which Ark Pixel (12 pixels per em) lands on whole
+   device pixels; styles.css rounds every font size to a multiple of it.
+   --p is one frame pixel: about 2px, snapped to device pixels. */
+:root {
+  --dpx: 1px;
+  --pf: calc(12 * var(--dpx));
+  --pfm: calc(11 * var(--dpx)); /* Departure Mono: 11 pixels per em */
+  --pf-bias: 1.125; /* sizes from 16px up round to the larger step */
+  --p: max(var(--dpx), round(nearest, 2px, var(--dpx)));
+  --pq-font: 'Ark Pixel', 'Departure Mono', ui-monospace, monospace;
+  --pq-mono: 'Departure Mono', 'Ark Pixel', ui-monospace, monospace;
+}
+
+/* --- Colours: Sweetie-16, dark like the theme --- */
+:root {
+  --primary-color: #41a6f6;
+  --primary-hover: #73eff7;
+  --secondary-color: #73eff7;
+  --accent-color: #41a6f6;
+  --primary-rgb: 65, 166, 246;
+  --accent-rgb: 65, 166, 246;
+  --on-primary: #1a1c2c;
+  --background-dark: #1a1c2c;
+  --background-mid: #1a1c2c;
+  --background-light: #222539;
+  --background-raised: #333c57;
+  --text-primary: #f4f4f4;
+  --text-secondary: #f4f4f4;
+  --text-body: #94b0c2;
+  --text-muted: #94b0c2;
+  --text-faint: #94b0c2;
+  --text-dim: #566c86;
+  --tint-rgb: 244, 244, 244;
+  --surface-rgb: 34, 37, 57;
+  --surface-deep-rgb: 26, 28, 44;
+  --shadow-rgb: 15, 16, 32;
+  --card-bg: #222539;
+  --btn-ink: #0f1020;
+  --card-ink: #0f1020;
+
+  --pq-ink: #0f1020; /* outlines */
+  --pq-face: #333c57; /* keys */
+  --pq-bevel: #1a1c2c; /* the darker bottom row of a key */
+  --pq-ring: #3b5dc9; /* accent ring inside boxes */
+  --pq-ring-card: #333c57; /* quieter ring inside cards */
+  --pq-hover: #41a6f6; /* outline of a hovered key */
+  --pq-focus: #73eff7;
+  --pq-press: #3b5dc9;
+  --pq-press-top: #29366f;
+  --pq-press-text: #f4f4f4;
+  --pq-field: #1a1c2c;
+  --pq-shadow: #0b0c17;
+  --pq-tag: #29366f;
+  --pq-tag-text: #73eff7;
+  --pq-primary-bevel: #3b5dc9;
+  --pq-code: #0f1020;
+  --pq-heart: #b13e53;
+  --pq-arrow: #94b0c2;
+}
+
+/* Light: the same palette on white */
+[data-theme='light'] {
+  --primary-color: #3b5dc9;
+  --primary-hover: #41a6f6;
+  --secondary-color: #29366f;
+  --accent-color: #3b5dc9;
+  --primary-rgb: 59, 93, 201;
+  --accent-rgb: 59, 93, 201;
+  --on-primary: #f4f4f4;
+  --background-dark: #f4f4f4;
+  --background-mid: #f4f4f4;
+  --background-light: #ffffff;
+  --background-raised: #94b0c2;
+  --text-primary: #1a1c2c;
+  --text-secondary: #1a1c2c;
+  --text-body: #333c57;
+  --text-muted: #566c86;
+  --text-faint: #566c86;
+  --text-dim: #94b0c2;
+  --tint-rgb: 26, 28, 44;
+  --surface-rgb: 255, 255, 255;
+  --surface-deep-rgb: 244, 244, 244;
+  --shadow-rgb: 26, 28, 44;
+  --card-bg: #ffffff;
+  --btn-ink: #1a1c2c;
+  --card-ink: #1a1c2c;
+
+  --pq-ink: #1a1c2c;
+  --pq-face: #ffffff;
+  --pq-bevel: #94b0c2;
+  --pq-ring: #41a6f6;
+  --pq-ring-card: #ffffff;
+  --pq-hover: #3b5dc9;
+  --pq-focus: #41a6f6;
+  --pq-press: #41a6f6;
+  --pq-press-top: #3b5dc9;
+  --pq-press-text: #1a1c2c;
+  --pq-field: #ffffff;
+  --pq-shadow: #333c57;
+  --pq-tag: #73eff7;
+  --pq-tag-text: #1a1c2c;
+  --pq-primary-bevel: #29366f;
+  --pq-code: #1a1c2c;
+  --pq-heart: #b13e53;
+  --pq-arrow: #566c86;
+}
+
+/* --- Fonts (SIL OFL, see assets/fonts) --- */
+@font-face {
+  font-family: 'Ark Pixel';
+  src: url('../fonts/ark-pixel-12px-latin.woff2') format('woff2');
+  font-display: block;
+}
+@font-face {
+  font-family: 'Departure Mono';
+  src: url('../fonts/departure-mono.woff2') format('woff2');
+  font-display: block;
+}
+
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--pq-font);
+}
+/* Pixel fonts have one weight and a fixed grid: no fake bold, no spacing. */
+*,
+*::before,
+*::after {
+  font-synthesis: style;
+  letter-spacing: 0 !important;
+  border-radius: 0 !important;
+}
+body {
+  font-size: round(nearest, calc(1rem * var(--pf-bias)), var(--pf));
+}
+/* Bold the bitmap way: each glyph drawn again one font pixel to the right,
+   and one pixel wider. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+strong,
+b,
+th,
+.navbar .logo,
+.hero .cta,
+.contact .submit-button,
+.blog-post .cta-button,
+.latest-view,
+.not-found .home-button,
+.blog-post .sec-label,
+.blog-post .callout-lbl,
+.blog-hub .card-kicker,
+.latest-kicker,
+.blog-post .related-kicker {
+  text-shadow: calc(1em / 12) 0 0 currentColor;
+  letter-spacing: calc(1em / 12) !important;
+}
+.blog-post pre,
+.blog-post code,
+kbd,
+samp {
+  font-family: var(--pq-mono);
+}
+.blog-post pre,
+.blog-post :not(pre) > code {
+  font-size: round(nearest, 0.92em, var(--pfm));
+}
+/* Article text one step up, so it reads comfortably. */
+.blog-post .body {
+  font-size: round(nearest, calc(1.125rem * var(--pf-bias)), var(--pf));
+}
+
+::selection {
+  background: var(--pq-press);
+  color: var(--pq-press-text);
+}
+
+/* --- Cursors (styles.css uses these through var(--cur-*)) --- */
+:root {
+  --cur-default: image-set(url('../cursors/default.png') 1x, url('../cursors/default@2x.png') 2x) 6 2, default;
+  --cur-pointer: image-set(url('../cursors/pointer.png') 1x, url('../cursors/pointer@2x.png') 2x) 12 0, pointer;
+  --cur-text: image-set(url('../cursors/text.png') 1x, url('../cursors/text@2x.png') 2x) 16 14, text;
+  --cur-not-allowed: image-set(url('../cursors/not_allowed.png') 1x, url('../cursors/not_allowed@2x.png') 2x) 16 16, not-allowed;
+  --cur-grab: image-set(url('../cursors/grab.png') 1x, url('../cursors/grab@2x.png') 2x) 16 14, grab;
+  --cur-grabbing: image-set(url('../cursors/grabbing.png') 1x, url('../cursors/grabbing@2x.png') 2x) 16 16, grabbing;
+  --cur-help: image-set(url('../cursors/help.png') 1x, url('../cursors/help@2x.png') 2x) 6 2, help;
+  --cur-zoom-in: image-set(url('../cursors/zoom_in.png') 1x, url('../cursors/zoom_in@2x.png') 2x) 12 12, zoom-in;
+  --cur-zoom-out: image-set(url('../cursors/zoom_out.png') 1x, url('../cursors/zoom_out@2x.png') 2x) 12 12, zoom-out;
+}
+html {
+  cursor: var(--cur-default);
+}
+p,
+li,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+td,
+th,
+blockquote,
+figcaption,
+pre,
+code,
+dd,
+dt,
+input,
+textarea {
+  cursor: var(--cur-text);
+}
+a,
+button,
+label,
+select,
+summary,
+[role='button'],
+input[type='submit'],
+input[type='checkbox'],
+input[type='radio'] {
+  cursor: var(--cur-pointer);
+}
+:disabled,
+[aria-disabled='true'] {
+  cursor: var(--cur-not-allowed) !important;
+}
+
+/* =========================================================
+   Frames: the theme's stepped corner, drawn with box-shadows and
+   background layers, so it works on any element (inputs too).
+
+       . . # # # #     # outline (--f-ink)
+       . # t t t t     t, b, l, r: inner rows (--f-top, --f-bot, ...)
+       # l f f f f     f: fill (--f-fill)
+
+   The element's box is everything inside the outline; the outline and
+   the hard shadow (--f-s, --f-sh) sit outside it, like box-shadow.
+   ========================================================= */
+:where(
+  /* keys */
+  .theme-toggle, .footer .social-link, .navbar .menu-toggle, .contact .contact-method,
+  .blog-hub .sort-select, .blog-post .social-btn, .to-top, .blog-hub .tag-filter-clear,
+  .blog-hub .filter-pill, .projects .filter-pill, .competitions .filter-pill,
+  .blog-post .btn-outline, .latest-try, .latest-all, .nav-arrow,
+  /* primary keys */
+  .hero .cta, .contact .submit-button, .blog-post .cta-button, .latest-view, .not-found .home-button,
+  /* fields */
+  .blog-hub .search-input, .projects .search-input, .competitions .search-input,
+  .contact .input, .contact .textarea,
+  /* cards */
+  .blog-hub .post-card, .projects .project-card, .latest-card, .about .highlight-card,
+  .skills .category, .hobbies .hobby-card, .competitions .competition-area, .contact .form,
+  .blog-post .related-card, .blog-post .intel-card, .blog-post .snapshot div,
+  .hero .content, .hero .avatar, .reader-tools, .navbar .nav-links,
+  /* boxes */
+  .blog-post .stats-strip, .blog-post .cta, .blog-post .callout, .blog-post .compare-panel,
+  .blog-post .post-updated, .blog-post .table-wrap, .blog-post pre, .contact .success-message,
+  .about .info-card,
+  /* labels */
+  .blog-hub .card-tag, .blog-post .tag, .projects .tag, .blog-post .flow li,
+  .projects .project-badge, .blog-hub .card-kicker, .blog-hub .tag-filter-name
+) {
+  --f-ink: var(--pq-ink);
+  --f-fill: var(--pq-face);
+  --f-top: var(--f-fill);
+  --f-bot: var(--pq-bevel);
+  --f-left: var(--f-fill);
+  --f-right: var(--f-fill);
+  --f-s: calc(2 * var(--p));
+  --f-sh: var(--pq-shadow);
+  --f-extra: linear-gradient(transparent 0 0) 0 0 / 0 0 no-repeat;
+  border: 0 !important;
+  background:
+    var(--f-extra),
+    linear-gradient(var(--f-ink) 0 0) 0 0 / var(--p) var(--p) no-repeat,
+    linear-gradient(var(--f-ink) 0 0) 100% 0 / var(--p) var(--p) no-repeat,
+    linear-gradient(var(--f-ink) 0 0) 0 100% / var(--p) var(--p) no-repeat,
+    linear-gradient(var(--f-ink) 0 0) 100% 100% / var(--p) var(--p) no-repeat,
+    linear-gradient(var(--f-top) 0 0) 50% 0 / calc(100% - 2 * var(--p)) var(--p) no-repeat,
+    linear-gradient(var(--f-bot) 0 0) 50% 100% / calc(100% - 2 * var(--p)) var(--p) no-repeat,
+    linear-gradient(var(--f-left) 0 0) 0 50% / var(--p) calc(100% - 2 * var(--p)) no-repeat,
+    linear-gradient(var(--f-right) 0 0) 100% 50% / var(--p) calc(100% - 2 * var(--p)) no-repeat,
+    var(--f-fill) !important;
+  box-shadow:
+    0 calc(-2 * var(--p)) 0 calc(-1 * var(--p)) var(--f-ink),
+    0 calc(2 * var(--p)) 0 calc(-1 * var(--p)) var(--f-ink),
+    calc(-2 * var(--p)) 0 0 calc(-1 * var(--p)) var(--f-ink),
+    calc(2 * var(--p)) 0 0 calc(-1 * var(--p)) var(--f-ink),
+    var(--f-s) var(--f-s) 0 0 var(--f-sh),
+    var(--f-s) calc(var(--f-s) + 2 * var(--p)) 0 calc(-1 * var(--p)) var(--f-sh),
+    calc(var(--f-s) + 2 * var(--p)) var(--f-s) 0 calc(-1 * var(--p)) var(--f-sh) !important;
+  transition: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Keys: face, darker bottom row; outline lights up on hover, fill on press. */
+:where(.theme-toggle, .footer .social-link, .navbar .menu-toggle, .contact .contact-method,
+  .blog-hub .sort-select, .to-top, .blog-hub .tag-filter-clear, .blog-hub .filter-pill,
+  .projects .filter-pill, .competitions .filter-pill, .blog-post .btn-outline, .latest-try,
+  .latest-all, .nav-arrow) {
+  color: var(--text-primary);
+}
+:is(.theme-toggle, .footer .social-link, .navbar .menu-toggle, .contact .contact-method,
+  .blog-hub .sort-select, .blog-post .social-btn, .to-top, .blog-hub .tag-filter-clear,
+  .blog-hub .filter-pill, .projects .filter-pill, .competitions .filter-pill,
+  .blog-post .btn-outline, .latest-try, .latest-all, .nav-arrow,
+  .hero .cta, .contact .submit-button, .blog-post .cta-button, .latest-view,
+  .not-found .home-button):hover:not(:disabled) {
+  --f-ink: var(--pq-hover);
+  --f-s: calc(3 * var(--p));
+  transform: translate(calc(-1 * var(--p)), calc(-1 * var(--p)));
+}
+:is(.theme-toggle, .footer .social-link, .navbar .menu-toggle, .contact .contact-method,
+  .blog-hub .sort-select, .to-top, .blog-hub .tag-filter-clear, .blog-hub .filter-pill,
+  .projects .filter-pill, .competitions .filter-pill, .blog-post .btn-outline, .latest-try,
+  .latest-all, .nav-arrow):hover:not(:disabled) {
+  color: var(--text-primary);
+}
+.latest-try:hover {
+  color: var(--accent-color);
+}
+:is(.theme-toggle, .footer .social-link, .navbar .menu-toggle, .contact .contact-method,
+  .blog-post .social-btn, .to-top, .blog-hub .tag-filter-clear, .blog-hub .filter-pill,
+  .projects .filter-pill, .competitions .filter-pill, .blog-post .btn-outline, .latest-try,
+  .latest-all, .nav-arrow,
+  .hero .cta, .contact .submit-button, .blog-post .cta-button, .latest-view,
+  .not-found .home-button):active:not(:disabled),
+.navbar .menu-toggle.active,
+:is(.blog-hub .filter-pill, .projects .filter-pill, .competitions .filter-pill).active {
+  --f-ink: var(--pq-ink);
+  --f-fill: var(--pq-press);
+  --f-top: var(--pq-press-top);
+  --f-bot: var(--pq-press);
+  --f-s: 0px;
+  color: var(--pq-press-text);
+  transform: translate(calc(2 * var(--p)), calc(2 * var(--p)));
+}
+.navbar .menu-toggle.active .bar {
+  background: var(--pq-press-text);
+}
+
+/* Primary keys: the accent colour. */
+:where(.hero .cta, .contact .submit-button, .blog-post .cta-button, .latest-view, .not-found .home-button) {
+  --f-fill: var(--primary-color);
+  --f-bot: var(--pq-primary-bevel);
+  color: var(--on-primary);
+}
+:is(.hero .cta, .contact .submit-button, .blog-post .cta-button, .latest-view, .not-found .home-button):hover {
+  --f-ink: var(--pq-ink);
+  --f-fill: var(--primary-hover);
+  color: var(--on-primary);
+}
+
+/* Brand keys keep their colours. */
+.blog-post .social-btn {
+  color: #f4f4f4;
+}
+.blog-post .social-btn.steam {
+  --f-fill: #1a8ae6;
+  --f-bot: #136cb5;
+}
+.blog-post .social-btn.discord {
+  --f-fill: #5865f2;
+  --f-bot: #3c45a5;
+}
+.blog-post .social-btn.youtube {
+  --f-fill: #e62117;
+  --f-bot: #a3170f;
+}
+
+/* Sort menu: a pixel arrow on the key. */
+.blog-hub .sort-select {
+  --f-extra: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 4' shape-rendering='crispEdges'%3E%3Cpath fill='%2394b0c2' d='M0 0h7v1H0zM1 1h5v1H1zM2 2h3v1H2zM3 3h1v1H3z'/%3E%3C/svg%3E") right 0.8rem center / calc(7 * var(--p)) calc(4 * var(--p)) no-repeat;
+}
+[data-theme='light'] .blog-hub .sort-select {
+  --f-extra: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 4' shape-rendering='crispEdges'%3E%3Cpath fill='%23566c86' d='M0 0h7v1H0zM1 1h5v1H1zM2 2h3v1H2zM3 3h1v1H3z'/%3E%3C/svg%3E") right 0.8rem center / calc(7 * var(--p)) calc(4 * var(--p)) no-repeat;
+}
+
+/* Fields: sunken (dark top row), no shadow; the outline lights up on focus. */
+:where(.blog-hub .search-input, .projects .search-input, .competitions .search-input,
+  .contact .input, .contact .textarea) {
+  --f-fill: var(--pq-field);
+  --f-top: var(--pq-ink);
+  --f-bot: var(--pq-field);
+  --f-s: 0px;
+}
+:is(.blog-hub .search-input, .projects .search-input, .competitions .search-input,
+  .contact .input, .contact .textarea):focus {
+  --f-ink: var(--pq-hover);
+  outline: none;
+}
+
+/* Cards: window colour with a quiet ring. */
+:where(.blog-hub .post-card, .projects .project-card, .latest-card, .about .highlight-card,
+  .skills .category, .hobbies .hobby-card, .competitions .competition-area, .contact .form,
+  .blog-post .related-card, .blog-post .intel-card, .blog-post .snapshot div,
+  .hero .content, .hero .avatar, .reader-tools, .navbar .nav-links) {
+  --f-fill: var(--card-bg);
+  --f-top: var(--pq-ring-card);
+  --f-bot: var(--pq-ring-card);
+  --f-left: var(--pq-ring-card);
+  --f-right: var(--pq-ring-card);
+}
+/* Cards with a picture on top: keep it inside the frame. */
+.blog-hub .post-card,
+.projects .project-card,
+.latest-card,
+.blog-post .related-card {
+  padding: var(--p);
+}
+/* Cards that are links lift like keys. */
+:is(.blog-hub .post-card, .blog-post .related-card):hover {
+  --f-ink: var(--pq-hover);
+  --f-s: calc(3 * var(--p));
+  transform: translate(calc(-1 * var(--p)), calc(-1 * var(--p)));
+}
+:is(.blog-hub .post-card, .blog-post .related-card):active {
+  --f-s: 0px;
+  transform: translate(calc(2 * var(--p)), calc(2 * var(--p)));
+}
+:is(.projects .project-card, .latest-card, .skills .category, .hobbies .hobby-card,
+  .about .highlight-card, .competitions .competition-area, .contact .form):hover {
+  transform: none;
+}
+
+/* Boxes in articles: the theme's accent ring. */
+:where(.blog-post .stats-strip, .blog-post .cta, .blog-post .callout, .blog-post .compare-panel,
+  .blog-post .post-updated) {
+  --f-fill: var(--card-bg);
+  --f-top: var(--pq-ring);
+  --f-bot: var(--pq-ring);
+  --f-left: var(--pq-ring);
+  --f-right: var(--pq-ring);
+}
+:where(.blog-post .table-wrap) {
+  --f-fill: var(--card-bg);
+  --f-bot: var(--card-bg);
+  padding: var(--p);
+}
+:where(.blog-post pre) {
+  --f-fill: var(--pq-code);
+  --f-bot: var(--pq-code);
+  color: #f4f4f4;
+}
+:where(.contact .success-message) {
+  --f-fill: #38b764;
+  --f-bot: #257179;
+  color: #1a1c2c;
+}
+:where(.about .info-card) {
+  --f-fill: var(--card-bg);
+  --f-bot: var(--card-bg);
+  --f-s: var(--p);
+}
+
+/* Labels: small, flat, one-pixel shadow. */
+:where(.blog-hub .card-tag, .blog-post .tag, .projects .tag, .blog-post .flow li,
+  .blog-hub .tag-filter-name) {
+  --f-fill: var(--pq-tag);
+  --f-bot: var(--pq-tag);
+  --f-s: var(--p);
+  color: var(--pq-tag-text);
+  font-weight: normal;
+}
+:where(.projects .project-badge, .blog-hub .card-kicker) {
+  --f-fill: var(--card-bg);
+  --f-bot: var(--card-bg);
+  --f-s: var(--p);
+}
+:is(.blog-hub .card-tag, .blog-post .tag, .projects .tag, .blog-post .flow li,
+  .blog-hub .tag-filter-name) {
+  color: var(--pq-tag-text);
+}
+.blog-post a.tag:hover {
+  --f-s: calc(2 * var(--p));
+  transform: translate(calc(-1 * var(--p)), calc(-1 * var(--p)));
+}
+.blog-post a.tag:active {
+  --f-s: 0px;
+  transform: translate(var(--p), var(--p));
+}
+
+/* Keyboard focus: the frame's outline changes colour, as in the theme. */
+:is(.theme-toggle, .footer .social-link, .navbar .menu-toggle, .contact .contact-method,
+  .blog-hub .sort-select, .blog-post .social-btn, .to-top, .blog-hub .tag-filter-clear,
+  .blog-hub .filter-pill, .projects .filter-pill, .competitions .filter-pill,
+  .blog-post .btn-outline, .latest-try, .latest-all, .nav-arrow, .hero .cta,
+  .contact .submit-button, .blog-post .cta-button, .latest-view, .not-found .home-button,
+  .blog-hub .post-card, .blog-post .related-card, .blog-post a.tag):focus-visible {
+  outline: none !important;
+  --f-ink: var(--pq-focus);
+}
+*:focus-visible {
+  outline: var(--p) solid var(--pq-focus);
+  outline-offset: var(--p);
+}
+
+/* Media: pictures and video get a one-step corner (no inner rows). */
+:where(.blog-post .post-hero, .blog-post .video-embed, .blog-post .panel-media img,
+  .blog-post .figure img, .page-viewport) {
+  --m-s: calc(2 * var(--p));
+  border: 0 !important;
+  box-shadow:
+    0 calc(-1 * var(--p)) 0 0 var(--pq-ink),
+    0 var(--p) 0 0 var(--pq-ink),
+    calc(-1 * var(--p)) 0 0 0 var(--pq-ink),
+    var(--p) 0 0 0 var(--pq-ink),
+    var(--m-s) calc(var(--m-s) + var(--p)) 0 0 var(--pq-shadow),
+    calc(var(--m-s) + var(--p)) var(--m-s) 0 0 var(--pq-shadow) !important;
+}
+.page-viewport {
+  --m-s: calc(3 * var(--p));
+}
+
+/* The mobile menu is a card; on wide screens it is just the row of links. */
+@media (min-width: 901px) {
+  .navbar .nav-links {
+    background: none !important;
+    box-shadow: none !important;
+  }
+}
+
+/* =========================================================
+   Page chrome
+   ========================================================= */
+
+/* Navbar: a solid panel, like the theme's taskbar. */
+.navbar,
+.navbar.scrolled {
+  background: var(--background-light);
+  border-bottom: 0;
+  box-shadow: 0 var(--p) 0 var(--pq-ink);
+}
+.navbar .nav-links a::after {
+  height: var(--p);
+  background: var(--accent-color);
+  transition: none;
+}
+.navbar .nav-links a:hover,
+.navbar .nav-links a.active {
+  color: var(--accent-color);
+}
+@media (max-width: 900px) {
+  .navbar .nav-links a:hover {
+    background: var(--pq-face);
+    color: var(--text-primary);
+  }
+  .navbar .nav-links a.active {
+    background: var(--pq-press);
+    color: var(--pq-press-text);
+  }
+}
+.navbar .bar {
+  height: var(--p);
+}
+
+/* Home hero: the theme's wallpaper, with the intro in a window. */
+.hero {
+  background: #1a1c2c image-set(url('../img/pixelquest-dusk.png') 1x, url('../img/pixelquest-dusk@2x.png') 2x) center 72% / cover no-repeat;
+  image-rendering: pixelated;
+}
+.hero .content {
+  padding: 2rem 2.25rem;
+}
+.hero .name {
+  font-size: round(nearest, clamp(2rem, 4vw, 3rem), var(--pf));
+}
+.hero .avatar-initials {
+  color: var(--accent-color);
+  font-weight: normal;
+  text-shadow: calc(1em / 12) 0 0 currentColor;
+  letter-spacing: calc(1em / 12) !important;
+}
+
+/* Footer: the panel colour with an outline on top. */
+.footer {
+  background: var(--background-light);
+  border-top: 0;
+  box-shadow: inset 0 var(--p) 0 var(--pq-ink);
+}
+.footer .divider {
+  height: var(--p);
+  background: var(--pq-face);
+}
+.footer .heart {
+  color: var(--pq-heart);
+}
+
+/* Scrollbars */
+html {
+  scrollbar-color: var(--pq-face) var(--background-dark);
+}
+::-webkit-scrollbar {
+  width: calc(6 * var(--p));
+  height: calc(6 * var(--p));
+}
+::-webkit-scrollbar-track {
+  background: var(--background-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--pq-face);
+  border: var(--p) solid var(--pq-ink);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--pq-hover);
+}
+
+/* =========================================================
+   Icons: two-tone 16x16 sprites (classes in pixel-icons.css),
+   sized to whole multiples of 16 device pixels.
+   ========================================================= */
+.pi {
+  --pi-size: max(calc(16 * var(--dpx)), round(nearest, var(--pi-want, 1.25em), calc(16 * var(--dpx))));
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: var(--pi-size);
+  height: var(--pi-size);
+  vertical-align: middle;
+  background: var(--pi-ink, var(--pq-ink));
+  -webkit-mask: var(--pi-s) center / 100% 100% no-repeat;
+  mask: var(--pi-s) center / 100% 100% no-repeat;
+  user-select: none;
+}
+.pi::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  -webkit-mask: var(--pi-f) center / 100% 100% no-repeat;
+  mask: var(--pi-f) center / 100% 100% no-repeat;
+}
+.theme-toggle .pi,
+.reader-tools button .pi,
+.footer .social-link .pi {
+  --pi-want: 20px;
+}
+.blog-hub .search-icon.pi,
+.projects .search-icon.pi,
+.competitions .search-icon.pi {
+  --pi-want: 1.25rem;
+  width: var(--pi-size);
+  height: var(--pi-size);
+}
+.competitions .area-title .pi {
+  --pi-want: 1.5rem;
+  color: var(--accent-color);
+}
+.blog-hub .card-placeholder .pi {
+  --pi-want: 4.5rem;
+  color: #f4f4f4;
+}
+.blog-hub .card-meta .pi {
+  --pi-want: 1rem;
+}
+.nav-arrow .pi {
+  --pi-want: 26px;
+}
+
+/* =========================================================
+   Details
+   ========================================================= */
+
+/* Status squares in the palette. */
+.projects .project-badge.released::before { background: #a7f070; }
+.projects .project-badge.upcoming::before { background: #ffcd75; }
+.projects .project-badge.finalist::before { background: #ffcd75; }
+.projects .project-badge.entry::before { background: #41a6f6; }
+.projects .project-badge.bronze::before { background: #ef7d57; }
+
+/* Shimmer text: hard colour bands that step across. */
+.about .sparkle-text {
+  background-image: linear-gradient(110deg, #ef7d57 0 22%, #ffcd75 22% 42%, #f4f4f4 42% 50%, #ffcd75 50% 70%, #ef7d57 70%);
+  animation-timing-function: steps(14);
+}
+[data-theme='light'] .about .sparkle-text {
+  background-image: linear-gradient(110deg, #b13e53 0 22%, #ef7d57 22% 42%, #ffcd75 42% 50%, #ef7d57 50% 70%, #b13e53 70%);
+}
+.rank-bronze {
+  background-image: linear-gradient(110deg, #b13e53 0 22%, #ef7d57 22% 42%, #ffcd75 42% 50%, #ef7d57 50% 70%, #b13e53 70%);
+  animation-timing-function: steps(14);
+}
+[data-theme='light'] .rank-bronze {
+  background-image: linear-gradient(110deg, #5d275d 0 22%, #b13e53 22% 42%, #ef7d57 42% 50%, #b13e53 50% 70%, #5d275d 70%);
+}
+
+/* Inline code and table headers in palette colours. */
+.blog-post :not(pre) > code {
+  background: var(--pq-tag);
+  color: var(--pq-tag-text);
+}
+.blog-post .body th {
+  background: var(--pq-face);
+}
+
+/* The book reader */
+.reader-tools button.active {
+  background: var(--pq-press);
+  color: var(--pq-press-text);
+  box-shadow: inset 0 var(--p) 0 var(--pq-press-top);
+}
+.reader-progress {
+  height: calc(2 * var(--p));
+}
+
+/* =========================================================
+   Printing: plain light colours, no frames.
+   ========================================================= */
+@media print {
+  :root,
+  [data-theme] {
+    --primary-color: #3b5dc9;
+    --accent-color: #3b5dc9;
+    --background-dark: #fff;
+    --background-light: #fff;
+    --text-primary: #000;
+    --text-secondary: #1a1c2c;
+    --text-body: #1a1c2c;
+    --text-muted: #333c57;
+    --text-faint: #566c86;
+    --card-bg: #fff;
+    --pq-ink: #1a1c2c;
+    --pq-face: #fff;
+    --pq-bevel: #fff;
+    --pq-ring: #fff;
+    --pq-ring-card: #fff;
+    --pq-field: #fff;
+    --pq-tag: #fff;
+    --pq-tag-text: #1a1c2c;
+    --pq-code: #f4f4f4;
+    --pq-shadow: #fff;
+  }
+  .blog-post pre {
+    color: #1a1c2c;
+  }
+}

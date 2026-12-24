@@ -5,17 +5,17 @@ var TOPICS = ['All', 'Science', 'Tech', 'Projects', 'Stories'];
 
 // For articles with no image.
 var PLACEHOLDER_SVG =
-  '<span class="ms" aria-hidden="true">web</span>';
+  '<span class="pi pi-globe" aria-hidden="true"></span>';
 
 var PLACEHOLDER_ICONS = {
   gamepad:
-    '<span class="ms" aria-hidden="true">sports_esports</span>',
+    '<span class="pi pi-gamepad" aria-hidden="true"></span>',
 };
 
 var CALENDAR_SVG =
-  '<span class="ms" aria-hidden="true">calendar_today</span>';
+  '<span class="pi pi-calendar" aria-hidden="true"></span>';
 var CLOCK_SVG =
-  '<span class="ms" aria-hidden="true">schedule</span>';
+  '<span class="pi pi-clock" aria-hidden="true"></span>';
 
 // ?tag=Python (from an article's tag links) filters to that tag.
 var state = {

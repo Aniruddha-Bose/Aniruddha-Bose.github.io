@@ -12,6 +12,20 @@ var EMAIL = 'aniruddha.bose@example.com';
   });
 })();
 
+// Pixel grid: --dpx is one device pixel, so pixel fonts and frames stay sharp.
+// The <head> sets it first; zooming or moving to another screen changes it.
+(function devicePixel() {
+  var root = document.documentElement;
+  var last = 0;
+  function update() {
+    var ratio = window.devicePixelRatio || 1;
+    if (ratio !== last) root.style.setProperty('--dpx', 1 / ratio + 'px');
+    last = ratio;
+  }
+  update();
+  window.addEventListener('resize', update);
+})();
+
 // Opened from disk: point clean links (/about, /blog/x) at the actual files.
 (function localLinks() {
   if (location.protocol !== 'file:') return;
