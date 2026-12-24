@@ -323,8 +323,7 @@ input[type='radio'] {
   .hero .cta, .contact .submit-button, .blog-post .cta-button, .latest-view,
   .not-found .home-button):hover:not(:disabled) {
   --f-ink: var(--pq-hover);
-  --f-s: calc(3 * var(--p));
-  transform: translate(calc(-1 * var(--p)), calc(-1 * var(--p)));
+  transform: none;
 }
 :is(.theme-toggle, .footer .social-link, .navbar .menu-toggle, .contact .contact-method,
   .blog-hub .sort-select, .to-top, .blog-hub .tag-filter-clear, .blog-hub .filter-pill,
@@ -349,10 +348,28 @@ input[type='radio'] {
   --f-bot: var(--pq-press);
   --f-s: 0px;
   color: var(--pq-press-text);
-  transform: translate(calc(2 * var(--p)), calc(2 * var(--p)));
+  transform: none;
 }
 .navbar .menu-toggle.active .bar {
   background: var(--pq-press-text);
+}
+
+/* Keys are flat: no drop shadow, no lift or sink. */
+:where(.theme-toggle, .footer .social-link, .navbar .menu-toggle, .contact .contact-method,
+  .blog-hub .sort-select, .blog-post .social-btn, .to-top, .blog-hub .tag-filter-clear,
+  .blog-hub .filter-pill, .projects .filter-pill, .competitions .filter-pill,
+  .blog-post .btn-outline, .latest-try, .latest-all, .nav-arrow,
+  .hero .cta, .contact .submit-button, .blog-post .cta-button, .latest-view,
+  .not-found .home-button) {
+  --f-s: 0px;
+}
+:is(.theme-toggle, .footer .social-link, .navbar .menu-toggle, .contact .contact-method,
+  .blog-hub .sort-select, .blog-post .social-btn, .to-top, .blog-hub .tag-filter-clear,
+  .blog-hub .filter-pill, .projects .filter-pill, .competitions .filter-pill,
+  .blog-post .btn-outline, .latest-try, .latest-all, .nav-arrow,
+  .hero .cta, .contact .submit-button, .blog-post .cta-button, .latest-view,
+  .not-found .home-button, .blog-hub .post-card, .blog-post .related-card, .blog-post a.tag) {
+  transform: none !important;
 }
 
 /* Primary keys: the accent colour. */
@@ -424,17 +441,12 @@ input[type='radio'] {
 .blog-post .related-card {
   padding: var(--p);
 }
-/* Cards that are links lift like keys. */
+/* Cards that are links light up their outline on hover. */
 :is(.blog-hub .post-card, .blog-post .related-card):hover {
   --f-ink: var(--pq-hover);
-  --f-s: calc(3 * var(--p));
-  transform: translate(calc(-1 * var(--p)), calc(-1 * var(--p)));
 }
-:is(.blog-hub .post-card, .blog-post .related-card):active {
-  --f-s: 0px;
-  transform: translate(calc(2 * var(--p)), calc(2 * var(--p)));
-}
-:is(.projects .project-card, .latest-card, .skills .category, .hobbies .hobby-card,
+:is(.blog-hub .post-card, .blog-post .related-card,
+  .projects .project-card, .latest-card, .skills .category, .hobbies .hobby-card,
   .about .highlight-card, .competitions .competition-area, .contact .form):hover {
   transform: none;
 }
@@ -487,13 +499,9 @@ input[type='radio'] {
   .blog-hub .tag-filter-name) {
   color: var(--pq-tag-text);
 }
-.blog-post a.tag:hover {
-  --f-s: calc(2 * var(--p));
-  transform: translate(calc(-1 * var(--p)), calc(-1 * var(--p)));
-}
-.blog-post a.tag:active {
-  --f-s: 0px;
-  transform: translate(var(--p), var(--p));
+.blog-post a.tag:is(:hover, :active) {
+  --f-ink: var(--pq-hover);
+  transform: none;
 }
 
 /* Keyboard focus: the frame's outline changes colour, as in the theme. */
