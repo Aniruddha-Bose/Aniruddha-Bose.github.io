@@ -66,6 +66,7 @@
   --pq-code: #0f1020;
   --pq-heart: #b13e53;
   --pq-arrow: #94b0c2;
+  --pq-track: #1a1c2c;
 }
 
 /* Light: the same palette on white */
@@ -113,6 +114,7 @@
   --pq-code: #1a1c2c;
   --pq-heart: #b13e53;
   --pq-arrow: #566c86;
+  --pq-track: #94b0c2;
 }
 
 /* --- Fonts (SIL OFL, see assets/fonts) --- */
@@ -610,23 +612,53 @@ input[type='radio'] {
   color: var(--pq-heart);
 }
 
-/* Scrollbars */
-html {
-  scrollbar-color: var(--pq-face) var(--background-dark);
+/* Scrollbars: a sunken track and a key for the thumb, with an outline,
+   cut corners and a darker bottom row. Chrome ignores these rules once
+   scrollbar-color is set, so that is only for browsers without them. */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: var(--pq-face) var(--pq-track);
+  }
 }
 ::-webkit-scrollbar {
-  width: calc(6 * var(--p));
-  height: calc(6 * var(--p));
+  width: calc(8 * var(--p));
+  height: calc(8 * var(--p));
 }
-::-webkit-scrollbar-track {
-  background: var(--background-dark);
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background:
+    linear-gradient(var(--pq-ink) 0 0) 0 0 / var(--p) 100% no-repeat,
+    var(--pq-track);
+}
+::-webkit-scrollbar-track:horizontal {
+  background:
+    linear-gradient(var(--pq-ink) 0 0) 0 0 / 100% var(--p) no-repeat,
+    var(--pq-track);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--pq-face);
-  border: var(--p) solid var(--pq-ink);
+  --sb-fill: var(--pq-face);
+  --sb-bot: var(--pq-bevel);
+  border: var(--p) solid transparent;
+  background:
+    linear-gradient(var(--pq-ink) 0 0) 50% 0 / calc(100% - 2 * var(--p)) var(--p) no-repeat,
+    linear-gradient(var(--pq-ink) 0 0) 50% 100% / calc(100% - 2 * var(--p)) var(--p) no-repeat,
+    linear-gradient(var(--pq-ink) 0 0) 0 50% / var(--p) calc(100% - 2 * var(--p)) no-repeat,
+    linear-gradient(var(--pq-ink) 0 0) 100% 50% / var(--p) calc(100% - 2 * var(--p)) no-repeat,
+    linear-gradient(var(--sb-bot) 0 0) left var(--p) bottom var(--p) / calc(100% - 2 * var(--p)) var(--p) no-repeat,
+    linear-gradient(var(--sb-fill) 0 0) left var(--p) top var(--p) / calc(100% - 2 * var(--p)) calc(100% - 2 * var(--p)) no-repeat;
+  background-clip: padding-box;
+  background-origin: padding-box;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--pq-hover);
+  --sb-fill: var(--pq-hover);
+  --sb-bot: var(--pq-press);
+}
+::-webkit-scrollbar-thumb:active {
+  --sb-fill: var(--pq-press);
+  --sb-bot: var(--pq-press-top);
+}
+::-webkit-scrollbar-button {
+  display: none;
 }
 
 /* =========================================================
