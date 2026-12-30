@@ -638,16 +638,16 @@ input[type='radio'] {
 ::-webkit-scrollbar-thumb {
   --sb-fill: var(--pq-face);
   --sb-bot: var(--pq-bevel);
-  border: var(--p) solid transparent;
+  border: var(--p) solid transparent !important;
   background:
     linear-gradient(var(--pq-ink) 0 0) 50% 0 / calc(100% - 2 * var(--p)) var(--p) no-repeat,
     linear-gradient(var(--pq-ink) 0 0) 50% 100% / calc(100% - 2 * var(--p)) var(--p) no-repeat,
     linear-gradient(var(--pq-ink) 0 0) 0 50% / var(--p) calc(100% - 2 * var(--p)) no-repeat,
     linear-gradient(var(--pq-ink) 0 0) 100% 50% / var(--p) calc(100% - 2 * var(--p)) no-repeat,
     linear-gradient(var(--sb-bot) 0 0) left var(--p) bottom var(--p) / calc(100% - 2 * var(--p)) var(--p) no-repeat,
-    linear-gradient(var(--sb-fill) 0 0) left var(--p) top var(--p) / calc(100% - 2 * var(--p)) calc(100% - 2 * var(--p)) no-repeat;
-  background-clip: padding-box;
-  background-origin: padding-box;
+    linear-gradient(var(--sb-fill) 0 0) left var(--p) top var(--p) / calc(100% - 2 * var(--p)) calc(100% - 2 * var(--p)) no-repeat !important;
+  background-clip: padding-box !important;
+  background-origin: padding-box !important;
 }
 ::-webkit-scrollbar-thumb:hover {
   --sb-fill: var(--pq-hover);
